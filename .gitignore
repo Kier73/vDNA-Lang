@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.exe
+vdna_stage4/vdna_swarm_v4
+vdna_stage4/lean4/.lake/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,416 @@
+{
+  "contains_float": false,
+  "file_count": 81,
+  "files": [
+    {
+      "bytes": 100,
+      "path": ".gitattributes",
+      "sha256": "9fd460d0ef30925e8d1ab0b220ccbba3110c99cf717b5eb928ad46bbf796da23"
+    },
+    {
+      "bytes": 988,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "fb73c243edf1c74b0a35d0058f38f27a677ba38b691b24e7454f788133424dda"
+    },
+    {
+      "bytes": 168,
+      "path": ".gitignore",
+      "sha256": "addb7146ca2e6861e2c798d668b4cab843e1e09fd37bdfa4ad8e52279577bc0c"
+    },
+    {
+      "bytes": 25418,
+      "path": "00_vDNA_Charter_and_Invariant_Registry.md",
+      "sha256": "1cb4b8f07cb68b30c8a541ac297c2372d24e9573b52e4426e4287abd980975cb"
+    },
+    {
+      "bytes": 23108,
+      "path": "01_Codon_ISA_and_Framing_Spec.md",
+      "sha256": "a60396f95984927c3989df693afbca9a44dda59f49bce8263834b06a81e0f951"
+    },
+    {
+      "bytes": 22228,
+      "path": "02_Ribosome_Contract_and_Execution_Model.md",
+      "sha256": "0d27ae61115cca0c20fe6fdc76daa1f4b1ea89fa9423d0fe0f47b1876307e2c5"
+    },
+    {
+      "bytes": 26909,
+      "path": "03_Verification_and_Conformance_Plan.md",
+      "sha256": "cecc1a2a3a890aa08c62e5329c6dc544b4fbbc887236fda922fb821b0461939c"
+    },
+    {
+      "bytes": 8892,
+      "path": "04_Stage1_Build_and_Certification_Report.md",
+      "sha256": "0b431052c59341b7df09ac9838be331992c7f92c8be6dca9092f9d271de328bd"
+    },
+    {
+      "bytes": 10646,
+      "path": "05_Stage2_VirtualLayer_CRN_WASM_RTL_Report.md",
+      "sha256": "51a36837a3e5cf9d59ed3c89cab5d18c3f5f5dd1e44f2c2ae355e5d53d9c92e2"
+    },
+    {
+      "bytes": 9993,
+      "path": "06_Stage3_WASM_VM_K5_Sheaf_Lean4_Report.md",
+      "sha256": "a6d7dbf90b10c92a8782021ee49507b45f95473f6241e266eab8cc0dd080a5b2"
+    },
+    {
+      "bytes": 12319,
+      "path": "07_Stage4_Autonomous_Swarm_RTL_Lean4_Final_Cert.md",
+      "sha256": "fb3ac4744c2e546d3833e6065b96f2bbb24428ada410cd657dd6b87941d104e7"
+    },
+    {
+      "bytes": 1063,
+      "path": "LICENSE",
+      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
+    },
+    {
+      "bytes": 8458,
+      "path": "README.md",
+      "sha256": "e27e7b9e3c8909b910c177ca8cc98679c4c615ce1c9ca84cf13a07dc7d44bb84"
+    },
+    {
+      "bytes": 93,
+      "path": "reference/stage1/golden_strands/G01_int_slots.vdna",
+      "sha256": "3dbed9e44f06dca080c81df18375c4ab1de429c83601b22eabc66c46cf1c84c2"
+    },
+    {
+      "bytes": 507,
+      "path": "reference/stage1/golden_strands/G01_int_slots.vdnat",
+      "sha256": "f025d0167aa417f78a4018da1fdbc1ea282f8c064aba621c6150c486ff8d6cd7"
+    },
+    {
+      "bytes": 113,
+      "path": "reference/stage1/golden_strands/G02_q16_tie_even.vdna",
+      "sha256": "0ff7ed2f32f0701cd604adac778909fd9c2cfa929462ce28d40f89ab76dd96c7"
+    },
+    {
+      "bytes": 610,
+      "path": "reference/stage1/golden_strands/G02_q16_tie_even.vdnat",
+      "sha256": "f2d684330ebf7921898073d260d6459daf31c9deb8daf941cbb0b566adcf6b46"
+    },
+    {
+      "bytes": 94,
+      "path": "reference/stage1/golden_strands/G03_none_honesty.vdna",
+      "sha256": "1481a9d646f2dcc0c111a111728d7054576e836c8ed3550545105c119562ebb9"
+    },
+    {
+      "bytes": 515,
+      "path": "reference/stage1/golden_strands/G03_none_honesty.vdnat",
+      "sha256": "131ec43039bec70ea075ca58957dd01d58146c16cfe6cec55a5c03cb1541fece"
+    },
+    {
+      "bytes": 88,
+      "path": "reference/stage1/golden_strands/G04_none_refusal.vdna",
+      "sha256": "d0c6e98e999274d4bac46ef6416088fe0b2a654008bbad6ce3112468d607b7f5"
+    },
+    {
+      "bytes": 485,
+      "path": "reference/stage1/golden_strands/G04_none_refusal.vdnat",
+      "sha256": "d71eef5a745f6004615411f184c4b298360c51d821248576beb45153ade1d7ac"
+    },
+    {
+      "bytes": 113,
+      "path": "reference/stage1/golden_strands/G05_2i_feistel_rev.vdna",
+      "sha256": "433a7c7c02a7fcfda00570d64b5dff490853110df8ca2bdddab2dce281407e8a"
+    },
+    {
+      "bytes": 612,
+      "path": "reference/stage1/golden_strands/G05_2i_feistel_rev.vdnat",
+      "sha256": "c419babc5f8c936b4594941af0331640355dfc4a395a6e2c63d87529e3188125"
+    },
+    {
+      "bytes": 91,
+      "path": "reference/stage1/golden_strands/G06_5adic_tropical.vdna",
+      "sha256": "d8e145bcf2b99fc29e05552ab93e2910cdde053460d10e36965cc5c2805f51fe"
+    },
+    {
+      "bytes": 502,
+      "path": "reference/stage1/golden_strands/G06_5adic_tropical.vdnat",
+      "sha256": "78ca754be04cf187b810ceaab91a05cc359c050814e3b0dd05009d998e29dc72"
+    },
+    {
+      "bytes": 96,
+      "path": "reference/stage1/golden_strands/G07_gf256_fwht.vdna",
+      "sha256": "0f39108c84e92cbef702e46b9b58b76985ab53fb6c9817fb4ad3bf0aa930c980"
+    },
+    {
+      "bytes": 523,
+      "path": "reference/stage1/golden_strands/G07_gf256_fwht.vdnat",
+      "sha256": "682b849199895867e3c919ac971d54ff6402a84426d45c7697e31eda4860477a"
+    },
+    {
+      "bytes": 101,
+      "path": "reference/stage1/golden_strands/G08A_canonical_ops.vdna",
+      "sha256": "e0ce091b00af8a61d8fc5c28905472b79893e5a312352081ccc67c006fa39476"
+    },
+    {
+      "bytes": 552,
+      "path": "reference/stage1/golden_strands/G08A_canonical_ops.vdnat",
+      "sha256": "12fdad30c08a0a7b1e41fa364cadebacbfc593cb51fa4d665ea94ddaa7bf56dd"
+    },
+    {
+      "bytes": 101,
+      "path": "reference/stage1/golden_strands/G08B_bank7_hints.vdna",
+      "sha256": "74fb3899668cd9ab74348ba191caba9a33fd286d1a7c7dc02890ddb3426be0f9"
+    },
+    {
+      "bytes": 550,
+      "path": "reference/stage1/golden_strands/G08B_bank7_hints.vdnat",
+      "sha256": "94663df4e2a5f2068c56e0a7c02a4dc65b701bedd2608f75a9db666a6a47a88c"
+    },
+    {
+      "bytes": 139,
+      "path": "reference/stage1/golden_strands/G09A_intron_a.vdna",
+      "sha256": "ed120c8818d509931c190ed6a76ad5e4da086526379bba1b7416ae53ca920245"
+    },
+    {
+      "bytes": 737,
+      "path": "reference/stage1/golden_strands/G09A_intron_a.vdnat",
+      "sha256": "52cf4fb857d0a50688897cff318cde4eb772ee2f5cbed5b154baa0d2ac327995"
+    },
+    {
+      "bytes": 139,
+      "path": "reference/stage1/golden_strands/G09B_intron_b.vdna",
+      "sha256": "913f1a8d878f84108a0052a95ccbf20c17c53bbd528d7424ff9abfa8b4b4e19b"
+    },
+    {
+      "bytes": 737,
+      "path": "reference/stage1/golden_strands/G09B_intron_b.vdnat",
+      "sha256": "3da2005817f2761bf825b70201929c0da5e9a4c36704b3096625b9fa63ee8fec"
+    },
+    {
+      "bytes": 103,
+      "path": "reference/stage1/golden_strands/G10_epigenetic_silenced.vdna",
+      "sha256": "99c49ba48437442fb725bd592b5724578cbc8b5e5e72aea598b62ad67ebe6148"
+    },
+    {
+      "bytes": 567,
+      "path": "reference/stage1/golden_strands/G10_epigenetic_silenced.vdnat",
+      "sha256": "57b991b295c662cd1b7ba1aa278eda81a441a49540f04739d2be713f3991cc83"
+    },
+    {
+      "bytes": 89,
+      "path": "reference/stage1/golden_strands/G11_equator_refusal.vdna",
+      "sha256": "92434e82535b4909e15fe1700d070986740901b7dd7b33281fd23d32afd416f1"
+    },
+    {
+      "bytes": 493,
+      "path": "reference/stage1/golden_strands/G11_equator_refusal.vdnat",
+      "sha256": "97f8376901d0a6eb87176199943a54db57e8b0d50d66400cd124dd4d3399acf4"
+    },
+    {
+      "bytes": 128,
+      "path": "reference/stage1/golden_strands/G12_rs32_28_heal2.vdna",
+      "sha256": "d6bddc638cdfe0409e69be7dde512143c1e3728e373661393aca9d3fea056e3b"
+    },
+    {
+      "bytes": 686,
+      "path": "reference/stage1/golden_strands/G12_rs32_28_heal2.vdnat",
+      "sha256": "abc07aad22cb88b6334392b44dea81670fc15b025b2c127acca70de0b3ebe632"
+    },
+    {
+      "bytes": 128,
+      "path": "reference/stage1/golden_strands/G13_rs32_28_3byte_apo.vdna",
+      "sha256": "610d03619f53538571130113a7823927a0fa39435a2706e952a25354a8f1f988"
+    },
+    {
+      "bytes": 690,
+      "path": "reference/stage1/golden_strands/G13_rs32_28_3byte_apo.vdnat",
+      "sha256": "848001fcbbe6d114873ba69afa887729353cf54ef9f06c2f4ebcdce73d30595a"
+    },
+    {
+      "bytes": 93,
+      "path": "reference/stage1/golden_strands/G14_f2_wireflip_reject.vdna",
+      "sha256": "cc7c9fa5b958fbfb60444c74033e19430c58bda59304594c28a6f7223b3beb6b"
+    },
+    {
+      "bytes": 516,
+      "path": "reference/stage1/golden_strands/G14_f2_wireflip_reject.vdnat",
+      "sha256": "2cc090a70ddc856025104d741fe1e665c4d2a84eeab2a8dbb3b021dc8237f051"
+    },
+    {
+      "bytes": 93,
+      "path": "reference/stage1/golden_strands/G15_membrane_refusal.vdna",
+      "sha256": "fd507664c91bb23f84265921ec7ef0fea0f569ee9820f35e0b81f9380aaad61b"
+    },
+    {
+      "bytes": 514,
+      "path": "reference/stage1/golden_strands/G15_membrane_refusal.vdnat",
+      "sha256": "29d545971b735207cc8d3ee53cd3e48ef624496ff3564ae782943246ec02026b"
+    },
+    {
+      "bytes": 113,
+      "path": "reference/stage1/golden_strands/G16_atp_exhaustion.vdna",
+      "sha256": "62b3963ce9e8075af2be913a2be9d25214b3078e2c666285010697d62812b855"
+    },
+    {
+      "bytes": 612,
+      "path": "reference/stage1/golden_strands/G16_atp_exhaustion.vdnat",
+      "sha256": "e2ece82001a2dd5ab1c57fbe0236d72724b284ac0b0843855c7f3829fe1b1aee"
+    },
+    {
+      "bytes": 1368,
+      "path": "reference/stage1/README.md",
+      "sha256": "13b7fddbd930b14c60c541949cd2eaac08d88c3e553fb596a66b21c276461bee"
+    },
+    {
+      "bytes": 8967,
+      "path": "reference/stage1/stage1_certification_receipt.json",
+      "sha256": "517b8c9da9813339bea63edb2fba71bf1ccd42f409ffc10a5770e86e6319d4e8"
+    },
+    {
+      "bytes": 50684,
+      "path": "reference/stage1/vdna_2i_tables.h",
+      "sha256": "703ee90ce36cab701a8cd302ef19b3913ccc2e52e454f1ccb277f2e350eb2bee"
+    },
+    {
+      "bytes": 3837,
+      "path": "reference/stage1/vdna_audit.mjs",
+      "sha256": "f0cc95f4285d518d4f4aaebbf1afba81ee0364a0055a4b747cb478b56a5228e2"
+    },
+    {
+      "bytes": 1835,
+      "path": "reference/stage1/vdna_audit.py",
+      "sha256": "e4525c6680b95851638c070e5913e05d419c604d9d9b58ebdc4bb33ed1a98141"
+    },
+    {
+      "bytes": 44682,
+      "path": "reference/stage1/vdna_ref.py",
+      "sha256": "cbe5aba9b742bcd8c0b92905f4aa8978a63bffefce723db83d57dd352b3a9e85"
+    },
+    {
+      "bytes": 40497,
+      "path": "reference/stage1/vdna_ribosome.c",
+      "sha256": "64575e6112d5ad1472c6ef4bafc58a360c3185d7b6447c740f1d0fdce6f811c9"
+    },
+    {
+      "bytes": 2986,
+      "path": "reference/stage1/vdna_wgsl_limbs.wgsl",
+      "sha256": "ccf1c5ec7467884ece8e3a0844a9cf755b3e326dd5c7373402b0df46c39b10de"
+    },
+    {
+      "bytes": 7485,
+      "path": "tests/test_vdna_conformance.py",
+      "sha256": "a5aef67b598106648008b27e5f22d1e17eca75b2c871a5b11a03d6a84d34bfb6"
+    },
+    {
+      "bytes": 73972,
+      "path": "vdna_stage1_certified_v0.1.zip",
+      "sha256": "6c19c635850a2a040e62c34444547daacf68c6d999a08df8d71e56328f7b421a"
+    },
+    {
+      "bytes": 51800,
+      "path": "vdna_stage2_certified_v0.2.zip",
+      "sha256": "e5ee48d5c107ff9b5666a4ccd2e98e52ec0d50612e8f64e136f3012cf4671cf6"
+    },
+    {
+      "bytes": 60318,
+      "path": "vdna_stage3_certified_v0.3.zip",
+      "sha256": "3a79ca1da5bf0a5875d56a71ba390f7c65042a6015e9875045b32f436225dfae"
+    },
+    {
+      "bytes": 85,
+      "path": "vdna_stage4/lean4/lakefile.lean",
+      "sha256": "1b831cc94128d2a5cf9d3610792d7a27029976492ebd9b4f149b7d1f269ba783"
+    },
+    {
+      "bytes": 1246,
+      "path": "vdna_stage4/lean4/VDNA/ATPTermination.lean",
+      "sha256": "c41e139afcbc6335cd1825e8a462c21b6df52897f5a7752e23b1f9af290cd231"
+    },
+    {
+      "bytes": 1570,
+      "path": "vdna_stage4/lean4/VDNA/CodonBijection.lean",
+      "sha256": "2f7acce3cb907043f0d26d917aab9a61732a7b9459f12c2f396923aebc904a88"
+    },
+    {
+      "bytes": 2339,
+      "path": "vdna_stage4/lean4/VDNA/Feistel2IUncomputation.lean",
+      "sha256": "6becf730e2c75cf51f6fa10ebf534767846f2848f00d5e5befc269ca7631afab"
+    },
+    {
+      "bytes": 2185,
+      "path": "vdna_stage4/lean4/VDNA/K5BianchiIdentity.lean",
+      "sha256": "07c6a3607b096a131b3775d54cd2a8bc1d9a6ae2e9392d0496cfbbe024a57b06"
+    },
+    {
+      "bytes": 1784,
+      "path": "vdna_stage4/lean4/VDNA/MembraneSheafIsolation.lean",
+      "sha256": "64eb26227feca5330972fc8bdb561909dadb7999c1995ffaf1433f1756711b03"
+    },
+    {
+      "bytes": 944,
+      "path": "vdna_stage4/lean4/VDNA/UltrametricRouting.lean",
+      "sha256": "bad126a0cec721cf3cc3ddebaf5750bf26a4ca2237dff08f6796b0cc442d6da8"
+    },
+    {
+      "bytes": 185,
+      "path": "vdna_stage4/lean4/VDNA.lean",
+      "sha256": "26195575adde415419cae330f5fa4ff67e8e6a061efb15aa037ecc7f8efe1827"
+    },
+    {
+      "bytes": 1744,
+      "path": "vdna_stage4/README.md",
+      "sha256": "5375c4ab4317aa0d19e82ba665d454f07095e326652bcb55f2f34e825e976d1b"
+    },
+    {
+      "bytes": 3770,
+      "path": "vdna_stage4/stage4_certification_receipt.json",
+      "sha256": "1587fe317f7996c403f9e7279ad95a714eb1589f1d9649cd765142c2e4292f22"
+    },
+    {
+      "bytes": 50684,
+      "path": "vdna_stage4/vdna_2i_tables.h",
+      "sha256": "703ee90ce36cab701a8cd302ef19b3913ccc2e52e454f1ccb277f2e350eb2bee"
+    },
+    {
+      "bytes": 4927,
+      "path": "vdna_stage4/VDNA_AI_BOOTSTRAP.json",
+      "sha256": "294c8fa3b16686182b3c9c7a7b77fffa536bc38a6c6cae0fcdc57ecbee543096"
+    },
+    {
+      "bytes": 3837,
+      "path": "vdna_stage4/vdna_audit.mjs",
+      "sha256": "f0cc95f4285d518d4f4aaebbf1afba81ee0364a0055a4b747cb478b56a5228e2"
+    },
+    {
+      "bytes": 1957,
+      "path": "vdna_stage4/vdna_audit.py",
+      "sha256": "1899fb412bb3c11c1cbc7a84fba81c0a24ec3c5d28e85deb0bae4c430102b625"
+    },
+    {
+      "bytes": 2341,
+      "path": "vdna_stage4/vdna_crn_dataflow.wgsl",
+      "sha256": "64a912d12d6d07ba36dd09e0881fc7e24b84ed2ed088599d183f5c7e092706af"
+    },
+    {
+      "bytes": 8535,
+      "path": "vdna_stage4/vdna_moore_fsm_rtl.v",
+      "sha256": "0995800a94f9ef77b514dbc0761e6bf2863c5a9dffdaef2d54c5be4a55840ffa"
+    },
+    {
+      "bytes": 46957,
+      "path": "vdna_stage4/vdna_swarm_v4.c",
+      "sha256": "e334ae20accd2778a2c07a515d0dd0f0285c6c2209863b842a2266635e9e169f"
+    },
+    {
+      "bytes": 10322,
+      "path": "vdna_stage4/vdna_v4.h",
+      "sha256": "93ebc74f23604cbac6fd142951e0947ba2abe66dd5787cf4caefe8680f97a76f"
+    },
+    {
+      "bytes": 17881,
+      "path": "vdna_stage4/vdna_vm_v3.wasm",
+      "sha256": "b7b7f4429fa21a0fb829e87eefce7d7bfe6ea5516e06d68a6df6b54aef99c76c"
+    },
+    {
+      "bytes": 65283,
+      "path": "vdna_stage4_certified_v0.4.zip",
+      "sha256": "cc4aeee712cea9d08712373758093ab3791b820da88deb489cf02002ef73317b"
+    }
+  ],
+  "manifest_sha256": "3d453d619840860ffaf38210555bb0d81d2197425c90f671f03f22c2bec454d4",
+  "max_file_bytes": 73972,
+  "repo": "Kier73/vDNA-Lang",
+  "schema": "vld.repo-manifest.v1",
+  "total_bytes": 739620
+}

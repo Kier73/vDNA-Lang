@@ -1,0 +1,29 @@
+name: vDNA-Lang CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Python & Node/WASM conformance tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Compile zero-float C11 Stage 4 Swarm and verify binary purity
+        run: |
+          gcc -std=gnu11 -O3 -Wall -Wextra -Werror \
+              -mno-sse -mno-sse2 -mno-mmx -mno-80387 \
+              -pthread vdna_stage4/vdna_swarm_v4.c -o vdna_stage4/vdna_swarm_v4
+          readelf -d vdna_stage4/vdna_swarm_v4 | grep -v libm
+          ! objdump -d vdna_stage4/vdna_swarm_v4 | grep -E "mov[as]?[pd]|add[ps]d|sub[ps]d|mul[ps]d|div[ps]d"
+          ./vdna_stage4/vdna_swarm_v4 --verify-ai-ops
+          ./vdna_stage4/vdna_swarm_v4 --quorum-live

@@ -1,0 +1,207 @@
+{
+  "abi": {
+    "base_encoding": {
+      "A": 0,
+      "C": 1,
+      "G": 2,
+      "T": 3,
+      "bases_per_byte": 4,
+      "bits_per_base": 2
+    },
+    "ipc_frame_bytes": 32,
+    "ipc_frame_layout": [
+      "magic[4]=vIPC",
+      "frame_type:u8",
+      "peer_id:u8",
+      "flags:u16",
+      "payload_len:u32",
+      "atp_limit:u32",
+      "etag_u64:u64",
+      "f2_syndrome:u64"
+    ],
+    "orf_header_bytes": 12,
+    "orf_header_layout": [
+      "motif_id:u32",
+      "in_type:u16",
+      "out_type:u16",
+      "gene_atp_cap:u32"
+    ],
+    "strand_header_bytes": 64,
+    "strand_header_layout": [
+      "magic[4]=vDNA",
+      "ver:u16",
+      "profile:u8",
+      "ecc_mode:u8",
+      "codon_count:u32",
+      "dir_off:u32",
+      "sha256[32]",
+      "f2_syndrome:u64",
+      "wal_parent:u64"
+    ],
+    "wasm_linear_memory_map": {
+      "2i_cayley_addr": 0,
+      "2i_inv_addr": 14400,
+      "mem_fkeys_addr": 25344,
+      "mem_slots_addr": 25088,
+      "mem_stack_addr": 25600,
+      "regs_addr": 24832,
+      "slots_addr": 24576,
+      "stack_addr": 16384,
+      "strand_buf_addr": 32768
+    }
+  },
+  "build_and_verify_commands": {
+    "audit_bootstrap_py": "python3 vdna_stage4/vdna_audit.py vdna_stage4/VDNA_AI_BOOTSTRAP.json",
+    "audit_receipt_py": "python3 vdna_stage4/vdna_audit.py vdna_stage4/stage4_certification_receipt.json",
+    "compile_c11_swarm_zero_float": "gcc -std=gnu11 -O3 -Wall -Wextra -Werror -mno-sse -mno-sse2 -mno-mmx -mno-80387 -pthread vdna_stage4/vdna_swarm_v4.c -o vdna_stage4/vdna_swarm_v4",
+    "lean4_build_vlmath": "cd vdna_stage4/lean4 && lake build",
+    "run_ai_gemv_8core": "./vdna_stage4/vdna_swarm_v4 --ai-gemv --threads 8",
+    "run_chaos_1m_8core": "./vdna_stage4/vdna_swarm_v4 --chaos 1000000 --threads 8",
+    "run_live_5peer_quorum": "./vdna_stage4/vdna_swarm_v4 --quorum-live"
+  },
+  "contains_float": false,
+  "lineage_sealed_digests": {
+    "stage1_sha256": "02daddfeeb6154449a53d58f6f98b15a3a07dfe5888868c8eabefe5ddc6dbbb9",
+    "stage2_sha256": "d6215ced6af1a3faed4fa4027cd3869b7439e839d211b097912dc1f17374a87e",
+    "stage3_sha256": "b09eb09aa456833dae0fa374bca1c07ef8ebd9130c1975cf2b955947e53920ec"
+  },
+  "opcodes_core_and_ai": {
+    "0x00": {
+      "atp": 1,
+      "name": "NOP_JUNK"
+    },
+    "0x03": {
+      "atp": 0,
+      "name": "ORF_START"
+    },
+    "0x0C": {
+      "atp": 0,
+      "name": "ORF_STOP"
+    },
+    "0x18": {
+      "atp": 2,
+      "name": "IMM_32"
+    },
+    "0x1B": {
+      "atp": 2,
+      "name": "IMM_64"
+    },
+    "0x24": {
+      "atp": 2,
+      "name": "SLOT_GET"
+    },
+    "0x25": {
+      "atp": 2,
+      "name": "SLOT_SET"
+    },
+    "0x28": {
+      "atp": 1,
+      "name": "MEMBRANE_ENTER"
+    },
+    "0x29": {
+      "atp": 1,
+      "name": "MEMBRANE_EXIT"
+    },
+    "0x30": {
+      "atp": 16,
+      "name": "SHEAF_COBOUNDARY_CHECK"
+    },
+    "0x34": {
+      "atp": 16,
+      "name": "MEMBRANE_FORK_EVAL"
+    },
+    "0x38": {
+      "atp": 16,
+      "name": "TRANSPORTER_INVOKE"
+    },
+    "0x40": {
+      "atp": 2,
+      "name": "I32_ADD"
+    },
+    "0x48": {
+      "atp": 2,
+      "name": "Q16_ADD_SAT"
+    },
+    "0x4A": {
+      "atp": 2,
+      "name": "Q16_MUL_TIE_EVEN"
+    },
+    "0x4B": {
+      "atp": 2,
+      "name": "Q16_MAC_TIE_EVEN"
+    },
+    "0x4C": {
+      "atp": 8,
+      "name": "Q16_DOT4_EXACT"
+    },
+    "0x4D": {
+      "atp": 4,
+      "name": "TERNARY_MAC_SWAR"
+    },
+    "0x72": {
+      "atp": 4,
+      "name": "GF256_MUL"
+    },
+    "0x80": {
+      "atp": 4,
+      "name": "2I_MUL"
+    },
+    "0x81": {
+      "atp": 4,
+      "name": "2I_INV"
+    },
+    "0x83": {
+      "atp": 4,
+      "name": "2I_COMMUTATOR"
+    },
+    "0x88": {
+      "atp": 4,
+      "name": "FEISTEL_FWD"
+    },
+    "0x89": {
+      "atp": 4,
+      "name": "FEISTEL_REV"
+    },
+    "0x90": {
+      "atp": 4,
+      "name": "S3_EQUATOR_GUARD"
+    },
+    "0x94": {
+      "atp": 16,
+      "name": "ADE_MOLIEN_CHECK"
+    },
+    "0xA0": {
+      "atp": 4,
+      "name": "V5_VALUATION"
+    },
+    "0xA1": {
+      "atp": 4,
+      "name": "CHI5_CHARACTER"
+    },
+    "0xB0": {
+      "atp": 4,
+      "name": "LINEAGE_HASH"
+    },
+    "0xD0": {
+      "atp": 2,
+      "name": "REACT_CONSUME"
+    },
+    "0xD1": {
+      "atp": 2,
+      "name": "REACT_EMIT"
+    },
+    "0xD4": {
+      "atp": 4,
+      "name": "CROSSOVER_SPLICE"
+    }
+  },
+  "schema": "vdna.ai.bootstrap.v4",
+  "sealed_certification_sha256": "e80285370282bd645f421310baac482e604df6a5c6fc673cf7673217c4a6cd37",
+  "substrates": {
+    "c11_swarm_elf_sha256": "f0f3e71c25a54f1b055b116ff426949ec971d1fa33d954e8cb16b87217fd9202",
+    "moore_fsm_rtl_sha256": "0995800a94f9ef77b514dbc0761e6bf2863c5a9dffdaef2d54c5be4a55840ffa",
+    "wasm_micro_vm_sha256": "b7b7f4429fa21a0fb829e87eefce7d7bfe6ea5516e06d68a6df6b54aef99c76c",
+    "wgsl_crn_shader_sha256": "64a912d12d6d07ba36dd09e0881fc7e24b84ed2ed088599d183f5c7e092706af"
+  },
+  "target_audience": "autonomous_ai_instances_and_peer_compute_swarms"
+}

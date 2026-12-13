@@ -1,0 +1,150 @@
+{
+  "ai_native_opcodes_verified": {
+    "contains_float": false,
+    "crossover_hex": "aaaabbbb33334444",
+    "fork_feistel_exact": true,
+    "fork_winner_score": 420,
+    "q16_dot4_exact": 229376,
+    "ternary_mac_swar": -40
+  },
+  "audit_verdict": "VDNA_STAGE4_CERTIFIED_PASS",
+  "chaos_1m_8core_campaign": {
+    "atp_per_sec": 318077252,
+    "contains_float": false,
+    "crashes": 0,
+    "ecc_healed_bytes": 250000,
+    "elapsed_ms": 40,
+    "genomes_per_sec": 24663240,
+    "rollbacks_completed": 250391,
+    "status_abstain": 235247,
+    "status_apoptosis": 131872,
+    "status_ok": 507834,
+    "status_refused": 125047,
+    "threads": 8,
+    "total_atp_metered": 12896815,
+    "total_genomes": 1000000,
+    "xor_lineage_hex": "fbede70541e3f6c5"
+  },
+  "contains_float": false,
+  "deterministic_ai_gemv_8core": {
+    "bit_identical_py_c11_1t_8t": true,
+    "macs_per_sec_8t": 798838591,
+    "q16_256x256_digest_hex": "54e6b185cfc244db",
+    "single_pass_us": 3431,
+    "ternary_1024x1024_digest_hex": "7fc7440a235bbc71",
+    "threads": 8
+  },
+  "elf_v4_swarm_audit": {
+    "binary_bytes": 83360,
+    "binary_sha256": "f0f3e71c25a54f1b055b116ff426949ec971d1fa33d954e8cb16b87217fd9202",
+    "fp_instructions": 0,
+    "libm_linked": false,
+    "mov_psd_instructions": 0,
+    "needed_libs": [
+      "libc.so.6"
+    ]
+  },
+  "lean4_formal_spine": {
+    "files": {
+      "ATPTermination.lean": {
+        "axiom_count": 0,
+        "bytes": 1246,
+        "float_count": 0,
+        "sorry_count": 0,
+        "theorems": 1
+      },
+      "CodonBijection.lean": {
+        "axiom_count": 0,
+        "bytes": 1570,
+        "float_count": 0,
+        "sorry_count": 0,
+        "theorems": 5
+      },
+      "Feistel2IUncomputation.lean": {
+        "axiom_count": 0,
+        "bytes": 2339,
+        "float_count": 0,
+        "sorry_count": 0,
+        "theorems": 4
+      },
+      "K5BianchiIdentity.lean": {
+        "axiom_count": 0,
+        "bytes": 2185,
+        "float_count": 0,
+        "sorry_count": 0,
+        "theorems": 4
+      },
+      "MembraneSheafIsolation.lean": {
+        "axiom_count": 0,
+        "bytes": 1784,
+        "float_count": 0,
+        "sorry_count": 0,
+        "theorems": 3
+      },
+      "UltrametricRouting.lean": {
+        "axiom_count": 0,
+        "bytes": 944,
+        "float_count": 0,
+        "sorry_count": 0,
+        "theorems": 3
+      }
+    },
+    "lakefile_included": true,
+    "sandbox_lean_toolchain_present": false,
+    "static_zero_sorry_zero_axiom_pass": true,
+    "total_modules": 6,
+    "total_theorems": 20
+  },
+  "live_5process_af_unix_k5_quorum": {
+    "agreed_stack_top": 5680186812757368365,
+    "contains_float": false,
+    "elapsed_us": 3012,
+    "os_processes": 5,
+    "rounds": [
+      {
+        "class": 0,
+        "committed": true,
+        "post_mask": 0,
+        "round": 0,
+        "target": -1
+      },
+      {
+        "class": 1,
+        "committed": true,
+        "post_mask": 0,
+        "round": 1,
+        "target": 5
+      },
+      {
+        "class": 3,
+        "committed": true,
+        "post_mask": 874,
+        "round": 2,
+        "target": 3
+      },
+      {
+        "class": 2,
+        "committed": false,
+        "post_mask": 30,
+        "round": 3,
+        "target": -1
+      },
+      {
+        "class": 4,
+        "committed": false,
+        "post_mask": 1016,
+        "round": 4,
+        "target": -1
+      }
+    ]
+  },
+  "moore_minimized_rtl_audit": {
+    "cycle_accurate_traces_passed": 5,
+    "inferred_latches": 0,
+    "moore_states": 7,
+    "multiplier_count": 0,
+    "rtl_sha256": "0995800a94f9ef77b514dbc0761e6bf2863c5a9dffdaef2d54c5be4a55840ffa"
+  },
+  "schema": "vdna.stage4.certification.v1",
+  "sealed_certification_sha256": "590033bf8cbb7567b8c87c109278a99a8e3f1d9f53923fd10891e26c7f648407"
+}

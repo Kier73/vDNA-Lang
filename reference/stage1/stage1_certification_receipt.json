@@ -1,0 +1,270 @@
+{
+  "audit_verdict": "VDNA_STAGE1_CERTIFIED_PASS",
+  "contains_float": false,
+  "elf_audit": {
+    "binary_bytes": 46120,
+    "binary_sha256": "2423cf94e4048cc5e33ca1a56802c376bf2912569fd085c4d163155ffb5e497a",
+    "fp_instructions": 0,
+    "libm_linked": false,
+    "mov_psd_instructions": 0,
+    "needed_libs": [
+      "libc.so.6"
+    ]
+  },
+  "fork_resolutions": {
+    "fork1_codon_framing": "8-bit byte-aligned quad-codons + prefix LE immediates + fixed-stride Gene Directory",
+    "fork2_dual_strand": "Single coding strand on wire + 8-byte F2 syndrome + O(1) XOR-0xFF antisense projection",
+    "fork3_wgsl_64bit": "Canonical zero-float (lo_u32, hi_u32) WGSL limb library",
+    "fork4_validity_scope": "Receiver compartment membrane policy supremum over strand intent flag"
+  },
+  "l0_framing": {
+    "byte_codon_bijection_256": "PASS",
+    "intron_mutation_immunity": "PASS",
+    "watson_crick_involution": "PASS"
+  },
+  "l1_algebraic": {
+    "ade_molien_deg120_exact": 121,
+    "feistel_2i_residual_bits": 0,
+    "feistel_2i_uncomputations_exact": 100000,
+    "q16_tie_even_vectors_passed": 9,
+    "two_i_associativity_checks": 1728000,
+    "two_i_closure_checks": 14400,
+    "two_i_conjugacy_classes": [
+      1,
+      1,
+      12,
+      12,
+      12,
+      12,
+      20,
+      20,
+      30
+    ],
+    "ultrametric_5adic_triplets_checked": 4096,
+    "ultrametric_5adic_violations": 0
+  },
+  "l2_cross_ribosome_parity": {
+    "bank7_hint_bit_identical": true,
+    "fixtures_checked": 18,
+    "mismatches": 0,
+    "records": [
+      {
+        "atp_used": 10,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G01_int_slots",
+        "parity_exact": true,
+        "stack_top": 142,
+        "state_digest": "0076932e41067597f88ebaf0c447837945220aea24c7ad9a04ca29608522d04b",
+        "status": "OK",
+        "wal64_tip": "d4b123ce6a2db7e179f0889439c904f8"
+      },
+      {
+        "atp_used": 22,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G02_q16_tie_even",
+        "parity_exact": true,
+        "stack_top": 6,
+        "state_digest": "8250ad076d3ed1b0724c4459d5ce1258e86e6ac5e763e90ed63ef94fe6f51ada",
+        "status": "OK",
+        "wal64_tip": "9ca8afa43fc8214528fb4306995ebefa"
+      },
+      {
+        "atp_used": 7,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G03_none_honesty",
+        "parity_exact": true,
+        "stack_top": 1,
+        "state_digest": "8b1a291a75fdda6020d5623790cd517e7ccc8fa847b12cf2c1af6b181072b556",
+        "status": "OK",
+        "wal64_tip": "ae05c1077086538f72c6925f0b3c0769"
+      },
+      {
+        "atp_used": 4,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE_UNWRAP_REFUSAL",
+        "fixture": "G04_none_refusal",
+        "parity_exact": true,
+        "stack_top": 0,
+        "state_digest": "7e0faed9daf5214dff68138e6fb94ccf3571de9dbcd8c896f8ac069a0f6d9e76",
+        "status": "ABSTAIN",
+        "wal64_tip": "a972ae63e97f7d54a374f12acc5bed80"
+      },
+      {
+        "atp_used": 32,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G05_2i_feistel_rev",
+        "parity_exact": true,
+        "stack_top": 111,
+        "state_digest": "1dab0faa3232d95638ec8db1623d627cfe27e1e34d1c20d1272bb8896aba9889",
+        "status": "OK",
+        "wal64_tip": "164b9cee60d82872c52c480ca285877c"
+      },
+      {
+        "atp_used": 14,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G06_5adic_tropical",
+        "parity_exact": true,
+        "stack_top": 3351,
+        "state_digest": "b17032eb4ea952cc8e35156ee3b24b81d4c9427ca8e022c12748c5fbd942e014",
+        "status": "OK",
+        "wal64_tip": "c6579d6c6d12610370578d4cef35cd1c"
+      },
+      {
+        "atp_used": 16,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G07_gf256_fwht",
+        "parity_exact": true,
+        "stack_top": 376,
+        "state_digest": "701368779c0be8bad539860f2e83c23514391f3c214357aa7d7453d18e186054",
+        "status": "OK",
+        "wal64_tip": "441e313239dea8060f16f31ad3345b58"
+      },
+      {
+        "atp_used": 16,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G08A_canonical_ops",
+        "parity_exact": true,
+        "stack_top": 103,
+        "state_digest": "a3f994b8dbfc8f8ff7173ae93366311b88e547f7b50249989a0400ad719d5648",
+        "status": "OK",
+        "wal64_tip": "23e26ef29cbe679e9581d31a21f0f16d"
+      },
+      {
+        "atp_used": 16,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G08B_bank7_hints",
+        "parity_exact": true,
+        "stack_top": 103,
+        "state_digest": "a3f994b8dbfc8f8ff7173ae93366311b88e547f7b50249989a0400ad719d5648",
+        "status": "OK",
+        "wal64_tip": "23e26ef29cbe679e9581d31a21f0f16d"
+      },
+      {
+        "atp_used": 6,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G09A_intron_a",
+        "parity_exact": true,
+        "stack_top": 33,
+        "state_digest": "acd888eceba4a32f4a0db4f4481bfffc0931b0f6a286bb8eb37751d6a19a2fa8",
+        "status": "OK",
+        "wal64_tip": "c7b25e0da41ae6295cf5ec3a27329c76"
+      },
+      {
+        "atp_used": 6,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G09B_intron_b",
+        "parity_exact": true,
+        "stack_top": 33,
+        "state_digest": "acd888eceba4a32f4a0db4f4481bfffc0931b0f6a286bb8eb37751d6a19a2fa8",
+        "status": "OK",
+        "wal64_tip": "c7b25e0da41ae6295cf5ec3a27329c76"
+      },
+      {
+        "atp_used": 2,
+        "ecc_healed_bytes": 0,
+        "fault_code": "NONE",
+        "fixture": "G10_epigenetic_silenced",
+        "parity_exact": true,
+        "stack_top": 11,
+        "state_digest": "fb14d7e7a16baccd8cd3d0134ac45e922df76fe11a7901842a89585395f35ec2",
+        "status": "OK",
+        "wal64_tip": "6e0c4cb9a18c326ad109cc609d6c2f85"
+      },
+      {
+        "atp_used": 8,
+        "ecc_healed_bytes": 0,
+        "fault_code": "EQUATOR_GUARD_REFUSAL",
+        "fixture": "G11_equator_refusal",
+        "parity_exact": true,
+        "stack_top": 0,
+        "state_digest": "7e0faed9daf5214dff68138e6fb94ccf3571de9dbcd8c896f8ac069a0f6d9e76",
+        "status": "REFUSED",
+        "wal64_tip": "4cd8bf06b81db71faf3269a71b711ab3"
+      },
+      {
+        "atp_used": 10,
+        "ecc_healed_bytes": 2,
+        "fault_code": "NONE",
+        "fixture": "G12_rs32_28_heal2",
+        "parity_exact": true,
+        "stack_top": 142,
+        "state_digest": "0076932e41067597f88ebaf0c447837945220aea24c7ad9a04ca29608522d04b",
+        "status": "OK",
+        "wal64_tip": "b0ede79bf78a04ff4506285e5e18cf5c"
+      },
+      {
+        "atp_used": 0,
+        "ecc_healed_bytes": 0,
+        "fault_code": "UNRECOVERABLE_ECC_APOPTOSIS",
+        "fixture": "G13_rs32_28_3byte_apo",
+        "parity_exact": true,
+        "stack_top": 0,
+        "state_digest": "7e0faed9daf5214dff68138e6fb94ccf3571de9dbcd8c896f8ac069a0f6d9e76",
+        "status": "APOPTOSIS",
+        "wal64_tip": "2d8b7b0fde2d8914d2506417b2420be7"
+      },
+      {
+        "atp_used": 0,
+        "ecc_healed_bytes": 0,
+        "fault_code": "F2_OBSERVER_SYNDROME_REJECT",
+        "fixture": "G14_f2_wireflip_reject",
+        "parity_exact": true,
+        "stack_top": 0,
+        "state_digest": "7e0faed9daf5214dff68138e6fb94ccf3571de9dbcd8c896f8ac069a0f6d9e76",
+        "status": "REFUSED",
+        "wal64_tip": "d5b73281c2a32db25b47f9549b5efa19"
+      },
+      {
+        "atp_used": 0,
+        "ecc_healed_bytes": 0,
+        "fault_code": "MEMBRANE_POLICY_REFUSAL",
+        "fixture": "G15_membrane_refusal",
+        "parity_exact": true,
+        "stack_top": 0,
+        "state_digest": "7e0faed9daf5214dff68138e6fb94ccf3571de9dbcd8c896f8ac069a0f6d9e76",
+        "status": "REFUSED",
+        "wal64_tip": "cfca1a44f840f3605625a8ab7a97b6d1"
+      },
+      {
+        "atp_used": 4,
+        "ecc_healed_bytes": 0,
+        "fault_code": "METABOLIC_EXHAUSTION",
+        "fixture": "G16_atp_exhaustion",
+        "parity_exact": true,
+        "stack_top": 32768,
+        "state_digest": "a7f5eb9a4984cf092e1d7fb3abd067d0d3f570ca3ab169cded510daccee0400d",
+        "status": "APOPTOSIS",
+        "wal64_tip": "935767d58e2abdae8df6daa0532b6592"
+      }
+    ]
+  },
+  "l4_chaos_and_fuzzing": {
+    "c11_fuzz_abstain": 3738,
+    "c11_fuzz_apoptosis": 4162,
+    "c11_fuzz_crashes": 0,
+    "c11_fuzz_genomes_per_sec": 175881,
+    "c11_fuzz_ok": 42058,
+    "c11_fuzz_trials": 50000,
+    "f2_wire_flip_rejects": 256,
+    "rs32_28_2byte_heals": 500,
+    "rs32_28_3byte_f2_second_line_caught": 1,
+    "rs32_28_3byte_rs_apoptosis": 199,
+    "rs32_28_3byte_silent_corruptions": 0
+  },
+  "schema": "vdna.stage1.certification.v1",
+  "sealed_certification_sha256": "02daddfeeb6154449a53d58f6f98b15a3a07dfe5888868c8eabefe5ddc6dbbb9",
+  "wgsl_audit": {
+    "float_token_count": 0,
+    "zero_float_pass": true
+  }
+}

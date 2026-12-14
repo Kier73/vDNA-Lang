@@ -13,9 +13,9 @@
       "sha256": "fb73c243edf1c74b0a35d0058f38f27a677ba38b691b24e7454f788133424dda"
     },
     {
-      "bytes": 168,
+      "bytes": 205,
       "path": ".gitignore",
-      "sha256": "addb7146ca2e6861e2c798d668b4cab843e1e09fd37bdfa4ad8e52279577bc0c"
+      "sha256": "b302430468a80174a7aacc541f2fbf57d75b5d441195659ef5fa26a03ceebc17"
     },
     {
       "bytes": 25418,
@@ -313,14 +313,14 @@
       "sha256": "1b831cc94128d2a5cf9d3610792d7a27029976492ebd9b4f149b7d1f269ba783"
     },
     {
-      "bytes": 1246,
+      "bytes": 1174,
       "path": "vdna_stage4/lean4/VDNA/ATPTermination.lean",
-      "sha256": "c41e139afcbc6335cd1825e8a462c21b6df52897f5a7752e23b1f9af290cd231"
+      "sha256": "f99661fa402b842878bfbab99ebc7198ef95aec72289dca845672646c56e0bc5"
     },
     {
-      "bytes": 1570,
+      "bytes": 1573,
       "path": "vdna_stage4/lean4/VDNA/CodonBijection.lean",
-      "sha256": "2f7acce3cb907043f0d26d917aab9a61732a7b9459f12c2f396923aebc904a88"
+      "sha256": "1fb97b7316556dda4d81dafef010c2d873cd800398a3776dd42e7731e961da10"
     },
     {
       "bytes": 2339,
@@ -328,14 +328,14 @@
       "sha256": "6becf730e2c75cf51f6fa10ebf534767846f2848f00d5e5befc269ca7631afab"
     },
     {
-      "bytes": 2185,
+      "bytes": 2268,
       "path": "vdna_stage4/lean4/VDNA/K5BianchiIdentity.lean",
-      "sha256": "07c6a3607b096a131b3775d54cd2a8bc1d9a6ae2e9392d0496cfbbe024a57b06"
+      "sha256": "de036944149386feb16938f5eaf23fa2f7550a3d188387403a8243b606a9e136"
     },
     {
-      "bytes": 1784,
+      "bytes": 1719,
       "path": "vdna_stage4/lean4/VDNA/MembraneSheafIsolation.lean",
-      "sha256": "64eb26227feca5330972fc8bdb561909dadb7999c1995ffaf1433f1756711b03"
+      "sha256": "8f4adcde4425c41c8d2889b1776f22621f5c0300d7e274298f3e308525b9bb6e"
     },
     {
       "bytes": 944,

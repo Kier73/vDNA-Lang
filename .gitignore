@@ -11,5 +11,6 @@ __pycache__/
 *.exe
 vdna_stage4/vdna_swarm_v4
 vdna_stage4/lean4/.lake/
+vdna_stage4/lean4/lake-manifest.json
 .DS_Store
 Thumbs.db

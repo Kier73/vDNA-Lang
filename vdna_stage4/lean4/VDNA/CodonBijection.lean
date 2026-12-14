@@ -28,7 +28,10 @@ theorem Base.toFin4_ofFin4 (x : Fin 4) : Base.toFin4 (Base.ofFin4 x) = x := by
   | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ => rfl
 
 structure QuadCodon where
-  b3 : Base; b2 : Base; b1 : Base; b0 : Base
+  b3 : Base
+  b2 : Base
+  b1 : Base
+  b0 : Base
   deriving DecidableEq, Repr
 
 def QuadCodon.comp (q : QuadCodon) : QuadCodon := ⟨q.b3.comp, q.b2.comp, q.b1.comp, q.b0.comp⟩

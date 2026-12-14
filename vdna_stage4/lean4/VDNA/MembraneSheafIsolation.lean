@@ -24,8 +24,8 @@ theorem wilsonLoop_gauge_covariant {G : Type} (grp : ExactGroup G)
   have h_inner :
       grp.mul (grp.mul (grp.mul gw vw) (grp.inv gv)) (grp.mul (grp.mul gv uv) (grp.inv gu))
       = grp.mul (grp.mul gw vw) (grp.mul uv (grp.inv gu)) := by
-    rw [grp.mul_assoc (grp.mul gv uv), <- grp.mul_assoc (grp.inv gv) (grp.mul gv uv)]
-    rw [<- grp.mul_assoc (grp.inv gv) gv uv, grp.inv_mul_left, grp.one_mul, grp.mul_assoc]
+    rw [grp.mul_assoc gv uv (grp.inv gu)]
+    exact cancel_mid grp (grp.mul gw vw) gv (grp.mul uv (grp.inv gu))
   rw [h_inner, grp.mul_assoc gw vw (grp.mul uv (grp.inv gu))]
   rw [cancel_mid grp (grp.mul gu wu) gw (grp.mul vw (grp.mul uv (grp.inv gu)))]
   simp only [grp.mul_assoc]

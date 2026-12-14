@@ -34,11 +34,12 @@ theorem discrete_nonabelian_bianchi {G : Type} (grp : ExactGroup G)
     dsimp only [W_abd, conj_bcd, W_bcd]
     rw [grp.mul_assoc (grp.inv u_ad) (grp.mul u_bd u_ab)]
     rw [<- grp.mul_assoc (grp.mul u_bd u_ab) (grp.inv u_ab), mul_inv_cancel_right grp u_bd u_ab]
+    rw [grp.mul_assoc (grp.inv u_bd) (grp.mul u_cd u_bc) u_ab]
     rw [<- grp.mul_assoc u_bd (grp.inv u_bd), grp.mul_inv_right, grp.one_mul, grp.mul_assoc u_cd u_bc u_ab]
   have hR : grp.mul W_acd W_abc = grp.mul (grp.inv u_ad) (grp.mul u_cd (grp.mul u_bc u_ab)) := by
     dsimp only [W_acd, W_abc]
     rw [grp.mul_assoc (grp.inv u_ad) (grp.mul u_cd u_ac), grp.mul_assoc u_cd u_ac]
-    rw [inv_mul_cancel_left grp u_ac (grp.mul u_bc u_ab)]
+    rw [<- grp.mul_assoc u_ac (grp.inv u_ac), grp.mul_inv_right, grp.one_mul]
   rw [hL, hR]
 
 end VDNA

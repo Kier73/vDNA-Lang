@@ -43,4 +43,48 @@ theorem QuadCodon.comp_involutive (q : QuadCodon) : q.comp.comp = q := by
 theorem QuadCodon.revComp_involutive (q : QuadCodon) : q.revComp.revComp = q := by
   cases q with | mk b3 b2 b1 b0 => simp [QuadCodon.revComp, Base.comp_involutive]
 
+/- Canonical JS/JSON-Safe 64-bit Integer Folding Bijection (hi32, lo32 < 2^32 < 2^53) -/
+def U32_MOD : Nat := 4294967296
+def U64_MOD : Nat := 18446744073709551616
+def JS_SAFE_BOUND : Nat := 9007199254740992
+
+structure Fold64 where
+  hi32 : Nat
+  lo32 : Nat
+  hi_lt : hi32 < U32_MOD
+  lo_lt : lo32 < U32_MOD
+  deriving DecidableEq, Repr
+
+def foldU64 (x : Nat) (hx : x < U64_MOD) : Fold64 :=
+  ⟨x / U32_MOD, x % U32_MOD, by unfold U32_MOD U64_MOD at *; omega, by unfold U32_MOD; omega⟩
+
+def unfoldU64 (f : Fold64) : Nat :=
+  f.hi32 * U32_MOD + f.lo32
+
+theorem unfoldU64_foldU64 (x : Nat) (hx : x < U64_MOD) :
+    unfoldU64 (foldU64 x hx) = x := by
+  simp only [unfoldU64, foldU64, U32_MOD]
+  omega
+
+theorem unfoldU64_lt (f : Fold64) : unfoldU64 f < U64_MOD := by
+  have hh := f.hi_lt
+  have hl := f.lo_lt
+  unfold unfoldU64 U32_MOD U64_MOD at *
+  omega
+
+theorem foldU64_unfoldU64 (f : Fold64) :
+    foldU64 (unfoldU64 f) (unfoldU64_lt f) = f := by
+  cases f with
+  | mk hi lo hhi hlo =>
+    simp only [foldU64, unfoldU64, Fold64.mk.injEq]
+    unfold U32_MOD at *
+    constructor <;> omega
+
+theorem fold64_limbs_js_safe (f : Fold64) :
+    f.hi32 < JS_SAFE_BOUND ∧ f.lo32 < JS_SAFE_BOUND := by
+  have hh := f.hi_lt
+  have hl := f.lo_lt
+  unfold U32_MOD JS_SAFE_BOUND at *
+  omega
+
 end VDNA

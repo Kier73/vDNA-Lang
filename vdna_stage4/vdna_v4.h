@@ -14,6 +14,10 @@
 #define VDNA_V4_MAGIC          "vDNA"
 #define VDNA_IPC_MAGIC         "vIPC"
 #define VDNA_NONE_SENTINEL     ((int64_t)0x7FFFFFFFFFFFFFFFLL)
+#define VDNA_NONE_HI32         ((uint32_t)0x7FFFFFFFu)
+#define VDNA_NONE_LO32         ((uint32_t)0xFFFFFFFFu)
+#define VDNA_JS_MAX_SAFE_INT   ((uint64_t)9007199254740991ULL) /* 2^53 - 1 */
+#define VDNA_FOLD52_MASK       ((uint64_t)0x000FFFFFFFFFFFFFULL) /* 2^52 - 1 */
 #define VDNA_FAST_STACK_MAX    256
 #define VDNA_FAST_SLOTS_MAX    32
 #define VDNA_FAST_MEMBRANE_MAX 8
@@ -270,6 +274,124 @@ static inline uint64_t vdna_fmix64(uint64_t k) {
     k *= 0xc4ceb9fe1a85ec53ULL;
     k ^= k >> 33;
     return k;
+}
+
+/* ================= Canonical JS/JSON-Safe Integer Folding (hi32, lo32 < 2^32 << 2^53) ================= */
+/* Resolves canonical-metadata-v1 MAX_SAFE_INTEGER boundary losslessly with zero floats. */
+typedef struct {
+    uint32_t hi32;
+    uint32_t lo32;
+} vdna_fold64_t;
+
+static inline vdna_fold64_t vdna_fold_u64(uint64_t x) {
+    vdna_fold64_t f;
+    f.hi32 = (uint32_t)(x >> 32);
+    f.lo32 = (uint32_t)(x & 0xFFFFFFFFULL);
+    return f;
+}
+
+static inline uint64_t vdna_unfold_u64(vdna_fold64_t f) {
+    return ((uint64_t)f.hi32 << 32) | (uint64_t)f.lo32;
+}
+
+static inline vdna_fold64_t vdna_fold_i64(int64_t x) {
+    return vdna_fold_u64((uint64_t)x);
+}
+
+static inline int64_t vdna_unfold_i64(vdna_fold64_t f) {
+    return (int64_t)vdna_unfold_u64(f);
+}
+
+static inline int vdna_is_none_folded(vdna_fold64_t f) {
+    return (f.hi32 == VDNA_NONE_HI32 && f.lo32 == VDNA_NONE_LO32) ? 1 : 0;
+}
+
+/* Deterministic compact 52-bit XOR-fold scalar (< 2^52 < 2^53) for single-integer JS-safe tags */
+static inline uint64_t vdna_fold52_u64(uint64_t x) {
+    return (x & VDNA_FOLD52_MASK) ^ (x >> 52);
+}
+
+typedef struct {
+    uint8_t       magic[4];
+    uint8_t       frame_type;
+    uint8_t       peer_id;
+    uint16_t      flags;
+    uint32_t      payload_len;
+    uint32_t      atp_limit;
+    vdna_fold64_t etag;
+    vdna_fold64_t f2_syndrome;
+} vdna_ipc_hdr_folded_t;
+
+static inline vdna_ipc_hdr_folded_t vdna_fold_ipc_hdr(const vdna_ipc_hdr_t *in) {
+    vdna_ipc_hdr_folded_t out;
+    memcpy(out.magic, in->magic, 4);
+    out.frame_type  = in->frame_type;
+    out.peer_id     = in->peer_id;
+    out.flags       = in->flags;
+    out.payload_len = in->payload_len;
+    out.atp_limit   = in->atp_limit;
+    out.etag        = vdna_fold_u64(in->etag_u64);
+    out.f2_syndrome = vdna_fold_u64(in->f2_syndrome);
+    return out;
+}
+
+static inline vdna_ipc_hdr_t vdna_unfold_ipc_hdr(const vdna_ipc_hdr_folded_t *in) {
+    vdna_ipc_hdr_t out;
+    memcpy(out.magic, in->magic, 4);
+    out.frame_type  = in->frame_type;
+    out.peer_id     = in->peer_id;
+    out.flags       = in->flags;
+    out.payload_len = in->payload_len;
+    out.atp_limit   = in->atp_limit;
+    out.etag_u64    = vdna_unfold_u64(in->etag);
+    out.f2_syndrome = vdna_unfold_u64(in->f2_syndrome);
+    return out;
+}
+
+typedef struct {
+    vdna_status_t status;
+    uint32_t      fault_id;
+    vdna_fold64_t stack_top;
+    int32_t       stack_depth;
+    vdna_fold64_t atp_used;
+    vdna_fold64_t ecc_healed;
+    uint8_t       feistel_L;
+    uint8_t       feistel_R;
+    uint32_t      genes_executed;
+    uint32_t      rollbacks_completed;
+    vdna_fold64_t lineage_digest;
+} vdna_fast_result_folded_t;
+
+static inline vdna_fast_result_folded_t vdna_fold_fast_result(const vdna_fast_result_t *in) {
+    vdna_fast_result_folded_t out;
+    out.status              = in->status;
+    out.fault_id            = in->fault_id;
+    out.stack_top           = vdna_fold_i64(in->stack_top);
+    out.stack_depth         = in->stack_depth;
+    out.atp_used            = vdna_fold_u64(in->atp_used);
+    out.ecc_healed          = vdna_fold_u64(in->ecc_healed);
+    out.feistel_L           = in->feistel_L;
+    out.feistel_R           = in->feistel_R;
+    out.genes_executed      = in->genes_executed;
+    out.rollbacks_completed = in->rollbacks_completed;
+    out.lineage_digest      = vdna_fold_u64(in->lineage_digest64);
+    return out;
+}
+
+static inline vdna_fast_result_t vdna_unfold_fast_result(const vdna_fast_result_folded_t *in) {
+    vdna_fast_result_t out;
+    out.status              = in->status;
+    out.fault_id            = in->fault_id;
+    out.stack_top           = vdna_unfold_i64(in->stack_top);
+    out.stack_depth         = in->stack_depth;
+    out.atp_used            = vdna_unfold_u64(in->atp_used);
+    out.ecc_healed          = vdna_unfold_u64(in->ecc_healed);
+    out.feistel_L           = in->feistel_L;
+    out.feistel_R           = in->feistel_R;
+    out.genes_executed      = in->genes_executed;
+    out.rollbacks_completed = in->rollbacks_completed;
+    out.lineage_digest64    = vdna_unfold_u64(in->lineage_digest);
+    return out;
 }
 
 #endif /* VDNA_V4_H */

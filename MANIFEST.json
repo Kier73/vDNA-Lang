@@ -288,9 +288,9 @@
       "sha256": "ccf1c5ec7467884ece8e3a0844a9cf755b3e326dd5c7373402b0df46c39b10de"
     },
     {
-      "bytes": 7485,
+      "bytes": 11695,
       "path": "tests/test_vdna_conformance.py",
-      "sha256": "a5aef67b598106648008b27e5f22d1e17eca75b2c871a5b11a03d6a84d34bfb6"
+      "sha256": "708e9f35e3b4a2845ee6fd4b62ddc2e878888e36e668f06599ac882239781545"
     },
     {
       "bytes": 73972,
@@ -318,9 +318,9 @@
       "sha256": "f99661fa402b842878bfbab99ebc7198ef95aec72289dca845672646c56e0bc5"
     },
     {
-      "bytes": 1573,
+      "bytes": 2856,
       "path": "vdna_stage4/lean4/VDNA/CodonBijection.lean",
-      "sha256": "1fb97b7316556dda4d81dafef010c2d873cd800398a3776dd42e7731e961da10"
+      "sha256": "d20d1f6a6c3ae0b6ba870b2f56f5652b1ef259c364a731fe79d865561d707326"
     },
     {
       "bytes": 2339,
@@ -368,14 +368,14 @@
       "sha256": "294c8fa3b16686182b3c9c7a7b77fffa536bc38a6c6cae0fcdc57ecbee543096"
     },
     {
-      "bytes": 3837,
+      "bytes": 6661,
       "path": "vdna_stage4/vdna_audit.mjs",
-      "sha256": "f0cc95f4285d518d4f4aaebbf1afba81ee0364a0055a4b747cb478b56a5228e2"
+      "sha256": "9ac4977dc28479deb259adef0b2be2cece0dfd5bdd579b6a427187cf8b89131a"
     },
     {
-      "bytes": 1957,
+      "bytes": 4938,
       "path": "vdna_stage4/vdna_audit.py",
-      "sha256": "1899fb412bb3c11c1cbc7a84fba81c0a24ec3c5d28e85deb0bae4c430102b625"
+      "sha256": "69cd68d37e4fc99456067f9311e002d98a0d209a7986707c6b4030450ec3ac6b"
     },
     {
       "bytes": 2341,
@@ -393,9 +393,9 @@
       "sha256": "e334ae20accd2778a2c07a515d0dd0f0285c6c2209863b842a2266635e9e169f"
     },
     {
-      "bytes": 10322,
+      "bytes": 14693,
       "path": "vdna_stage4/vdna_v4.h",
-      "sha256": "93ebc74f23604cbac6fd142951e0947ba2abe66dd5787cf4caefe8680f97a76f"
+      "sha256": "b214dc75dfb07d817349bddddf1af8f4d10d67e3fdeda4522c7ca001f89e3238"
     },
     {
       "bytes": 17881,

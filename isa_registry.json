@@ -1,0 +1,174 @@
+{
+  "schema": "vdna.isa-registry.v1",
+  "version": "2.2.1",
+  "zero_float": true,
+  "description": "Canonical collision-free opcode registry unifying vDNA-Lang v0.1 (01_Codon_ISA_and_Framing_Spec.md), Stage 4 (vdna_stage4/vdna_v4.h), and GTN v2.2, plus unified 32-byte vIPC wire header and (I*)^8 seal_schema_id registry.",
+  "resolved_collisions": {
+    "0x34": {
+      "canonical_mnemonic": "OP_MEMBRANE_FORK_EVAL",
+      "origin": "vDNA-Lang Stage 4 (vdna_v4.h)",
+      "remapped_aliases": {
+        "OP_GTN_KOOPMAN_FOLD": "0x56"
+      }
+    },
+    "0x4C": {
+      "canonical_mnemonic": "OP_Q16_DOT4_EXACT",
+      "origin": "vDNA-Lang Stage 4 (vdna_v4.h)",
+      "remapped_aliases": {
+        "OP_GTN_FWHT_Q4G32_MATVEC": "0x57"
+      }
+    },
+    "0x4D": {
+      "canonical_mnemonic": "OP_TERNARY_MAC_SWAR",
+      "origin": "vDNA-Lang Stage 4 (vdna_v4.h)",
+      "remapped_aliases": {
+        "OP_GTN_TERNARY5_MATVEC": "0x58"
+      }
+    },
+    "0xB0": {
+      "canonical_mnemonic": "OP_LINEAGE_HASH",
+      "origin": "vDNA-Lang Stage 4 (vdna_v4.h)",
+      "remapped_aliases": {
+        "OP_TERNARY_DOT_B158": "0xB1",
+        "OP_GTN_RING_PREFETCH_206": "0xC9"
+      }
+    }
+  },
+  "opcodes": {
+    "0x00": { "mnemonic": "OP_NOP_JUNK", "stage": "v0.1", "group": "control" },
+    "0x03": { "mnemonic": "OP_ORF_START", "stage": "v0.1", "group": "control" },
+    "0x0C": { "mnemonic": "OP_ORF_STOP", "stage": "v0.1", "group": "control" },
+    "0x0F": { "mnemonic": "OP_OPERON_BOUNDARY", "stage": "v0.1", "group": "control" },
+    "0x15": { "mnemonic": "OP_EPIGENETIC_ANCHOR", "stage": "v0.1", "group": "control" },
+    "0x18": { "mnemonic": "OP_IMM_32", "stage": "v0.1", "group": "control" },
+    "0x1B": { "mnemonic": "OP_IMM_64", "stage": "v0.1", "group": "control" },
+    "0x1E": { "mnemonic": "OP_APOPTOSIS_HALT", "stage": "v0.1", "group": "control" },
+    "0x1F": { "mnemonic": "OP_REFUSE_ABSTAIN", "stage": "v0.1", "group": "control" },
+
+    "0x20": { "mnemonic": "OP_MOTIF_LOAD_DIGEST", "stage": "v0.1", "group": "memory" },
+    "0x21": { "mnemonic": "OP_MOTIF_STORE_LOCAL", "stage": "v0.1", "group": "memory" },
+    "0x24": { "mnemonic": "OP_SLOT_GET", "stage": "v0.1", "group": "memory" },
+    "0x25": { "mnemonic": "OP_SLOT_SET", "stage": "v0.1", "group": "memory" },
+    "0x28": { "mnemonic": "OP_MEMBRANE_ENTER", "stage": "v0.1", "group": "membrane" },
+    "0x29": { "mnemonic": "OP_MEMBRANE_EXIT", "stage": "v0.1", "group": "membrane" },
+    "0x2A": { "mnemonic": "OP_DUP", "stage": "v0.4", "group": "stack" },
+    "0x2B": { "mnemonic": "OP_DROP", "stage": "v0.4", "group": "stack" },
+    "0x2C": { "mnemonic": "OP_SWAP", "stage": "v0.4", "group": "stack" },
+    "0x30": { "mnemonic": "OP_SHEAF_COBOUNDARY_CHECK", "stage": "v0.1", "group": "sheaf" },
+    "0x34": { "mnemonic": "OP_MEMBRANE_FORK_EVAL", "stage": "v0.4", "group": "membrane" },
+    "0x38": { "mnemonic": "OP_TRANSPORTER_INVOKE", "stage": "v0.1", "group": "membrane" },
+
+    "0x40": { "mnemonic": "OP_I32_ADD", "stage": "v0.1", "group": "arith" },
+    "0x41": { "mnemonic": "OP_I32_SUB", "stage": "v0.1", "group": "arith" },
+    "0x42": { "mnemonic": "OP_I32_MUL", "stage": "v0.1", "group": "arith" },
+    "0x43": { "mnemonic": "OP_I32_DIV_EXACT", "stage": "v0.1", "group": "arith" },
+    "0x44": { "mnemonic": "OP_I64_ADD", "stage": "v0.1", "group": "arith" },
+    "0x45": { "mnemonic": "OP_I64_SUB", "stage": "v0.1", "group": "arith" },
+    "0x48": { "mnemonic": "OP_Q16_ADD_SAT", "stage": "v0.1", "group": "q16" },
+    "0x49": { "mnemonic": "OP_Q16_SUB_SAT", "stage": "v0.1", "group": "q16" },
+    "0x4A": { "mnemonic": "OP_Q16_MUL_TIE_EVEN", "stage": "v0.1", "group": "q16" },
+    "0x4B": { "mnemonic": "OP_Q16_MAC_TIE_EVEN", "stage": "v0.1", "group": "q16" },
+    "0x4C": { "mnemonic": "OP_Q16_DOT4_EXACT", "stage": "v0.4", "group": "q16" },
+    "0x4D": { "mnemonic": "OP_TERNARY_MAC_SWAR", "stage": "v0.4", "group": "q16" },
+    "0x50": { "mnemonic": "OP_PSA_UNCERT_STEP", "stage": "v0.1", "group": "q16" },
+    "0x54": { "mnemonic": "OP_OPT_IS_NONE", "stage": "v0.1", "group": "q16" },
+    "0x55": { "mnemonic": "OP_OPT_UNWRAP_OR_REFUSE", "stage": "v0.1", "group": "q16" },
+
+    "0x56": { "mnemonic": "OP_GTN_KOOPMAN_FOLD", "stage": "v2.2", "group": "gtn_neural" },
+    "0x57": { "mnemonic": "OP_GTN_FWHT_Q4G32_MATVEC", "stage": "v2.2", "group": "gtn_neural" },
+    "0x58": { "mnemonic": "OP_GTN_TERNARY5_MATVEC", "stage": "v2.2", "group": "gtn_neural" },
+    "0x59": { "mnemonic": "OP_GTN_FWHT_Q8G32_MATVEC", "stage": "v2.2", "group": "gtn_neural" },
+    "0x5A": { "mnemonic": "OP_GTN_RMSNORM_Q16", "stage": "v2.2", "group": "gtn_neural" },
+    "0x5B": { "mnemonic": "OP_GTN_ROPE_2D_Q16", "stage": "v2.2", "group": "gtn_neural" },
+    "0x5C": { "mnemonic": "OP_GTN_GQA_ATTN_Q16", "stage": "v2.2", "group": "gtn_neural" },
+    "0x5D": { "mnemonic": "OP_GTN_MLA_ATTN_Q16", "stage": "v2.2", "group": "gtn_neural" },
+    "0x5E": { "mnemonic": "OP_GTN_SWIGLU_Q16", "stage": "v2.2", "group": "gtn_neural" },
+    "0x5F": { "mnemonic": "OP_GTN_MOE_ROUTE_Q16", "stage": "v2.2", "group": "gtn_neural" },
+
+    "0x60": { "mnemonic": "OP_BIT_XOR", "stage": "v0.1", "group": "field" },
+    "0x61": { "mnemonic": "OP_BIT_AND", "stage": "v0.1", "group": "field" },
+    "0x62": { "mnemonic": "OP_BIT_OR", "stage": "v0.1", "group": "field" },
+    "0x65": { "mnemonic": "OP_BIT_TERNLOG", "stage": "v0.1", "group": "field" },
+    "0x68": { "mnemonic": "OP_BIT_POPCNT", "stage": "v0.1", "group": "field" },
+    "0x69": { "mnemonic": "OP_BIT_CLZ", "stage": "v0.1", "group": "field" },
+    "0x70": { "mnemonic": "OP_GF2_AFFINE_8X8", "stage": "v0.1", "group": "field" },
+    "0x72": { "mnemonic": "OP_GF256_MUL", "stage": "v0.1", "group": "field" },
+    "0x78": { "mnemonic": "OP_FWHT_BUTTERFLY_STEP", "stage": "v0.1", "group": "field" },
+    "0x7A": { "mnemonic": "OP_GTN_SYLVESTER_FWHT", "stage": "v2.2", "group": "gtn_neural" },
+    "0x7B": { "mnemonic": "OP_GTN_POLYPLOID_OVERLAY", "stage": "v2.2", "group": "gtn_neural" },
+
+    "0x80": { "mnemonic": "OP_2I_MUL", "stage": "v0.1", "group": "holonomy" },
+    "0x81": { "mnemonic": "OP_2I_INV", "stage": "v0.1", "group": "holonomy" },
+    "0x82": { "mnemonic": "OP_2I_CONJ", "stage": "v0.1", "group": "holonomy" },
+    "0x83": { "mnemonic": "OP_2I_COMMUTATOR", "stage": "v0.1", "group": "holonomy" },
+    "0x88": { "mnemonic": "OP_FEISTEL_FWD", "stage": "v0.1", "group": "feistel" },
+    "0x89": { "mnemonic": "OP_FEISTEL_REV", "stage": "v0.1", "group": "feistel" },
+    "0x90": { "mnemonic": "OP_S3_EQUATOR_GUARD", "stage": "v0.1", "group": "guard" },
+    "0x94": { "mnemonic": "OP_ADE_MOLIEN_CHECK", "stage": "v0.1", "group": "guard" },
+
+    "0xA0": { "mnemonic": "OP_V5_VALUATION", "stage": "v0.1", "group": "padic" },
+    "0xA1": { "mnemonic": "OP_CHI5_CHARACTER", "stage": "v0.1", "group": "padic" },
+    "0xA4": { "mnemonic": "OP_VL5Q_HOP_ENCODE", "stage": "v0.1", "group": "padic" },
+    "0xA5": { "mnemonic": "OP_VL5Q_NORM_CHECK", "stage": "v0.1", "group": "padic" },
+    "0xAC": { "mnemonic": "OP_TROP_MAX_ADD", "stage": "v0.1", "group": "tropical" },
+    "0xAD": { "mnemonic": "OP_TROP_MIN_ADD", "stage": "v0.1", "group": "tropical" },
+    "0xB0": { "mnemonic": "OP_LINEAGE_HASH", "stage": "v0.4", "group": "attestation" },
+    "0xB1": { "mnemonic": "OP_TERNARY_DOT_B158", "stage": "v0.1_remapped", "group": "tropical" },
+
+    "0xC0": { "mnemonic": "OP_BLOCK_BEGIN", "stage": "v0.1", "group": "control_flow" },
+    "0xC1": { "mnemonic": "OP_BLOCK_END", "stage": "v0.1", "group": "control_flow" },
+    "0xC4": { "mnemonic": "OP_LOOP_ATP_BOUNDED", "stage": "v0.1", "group": "control_flow" },
+    "0xC5": { "mnemonic": "OP_IF_EXACT", "stage": "v0.1", "group": "control_flow" },
+    "0xC8": { "mnemonic": "OP_MATCH_MOTIF_TAG", "stage": "v0.1", "group": "control_flow" },
+    "0xC9": { "mnemonic": "OP_GTN_RING_PREFETCH_206", "stage": "v2.2", "group": "gtn_ring" },
+    "0xCA": { "mnemonic": "OP_GTN_RING_AIRLOCK_VERIFY", "stage": "v2.2", "group": "gtn_ring" },
+    "0xCB": { "mnemonic": "OP_GTN_RING_SWAP_EVICT", "stage": "v2.2", "group": "gtn_ring" },
+    "0xCC": { "mnemonic": "OP_GTN_ETAG_FENCE_412", "stage": "v2.2", "group": "gtn_ring" },
+    "0xCD": { "mnemonic": "OP_GTN_ZONOTOPE_GUARD", "stage": "v2.2", "group": "gtn_ring" },
+
+    "0xD0": { "mnemonic": "OP_REACT_CONSUME", "stage": "v0.1", "group": "crn" },
+    "0xD1": { "mnemonic": "OP_REACT_EMIT", "stage": "v0.1", "group": "crn" },
+    "0xD4": { "mnemonic": "OP_CROSSOVER_SPLICE", "stage": "v0.4", "group": "crn" },
+    "0xD8": { "mnemonic": "OP_ATP_CHECK", "stage": "v0.1", "group": "metabolic" },
+    "0xD9": { "mnemonic": "OP_ATP_DEBIT", "stage": "v0.1", "group": "metabolic" },
+
+    "0xE0": { "mnemonic": "OP_HINT_I32_ADD_VEC", "stage": "v0.1", "group": "hint" },
+    "0xE1": { "mnemonic": "OP_HINT_Q16_MUL_VEC", "stage": "v0.1", "group": "hint" },
+    "0xE4": { "mnemonic": "OP_HINT_2I_MUL_L1", "stage": "v0.1", "group": "hint" },
+    "0xE5": { "mnemonic": "OP_HINT_GF256_MUL_SIMD", "stage": "v0.1", "group": "hint" },
+    "0xE8": { "mnemonic": "OP_HINT_STREAM_PREFETCH", "stage": "v0.1", "group": "hint" },
+    "0xF0": { "mnemonic": "OP_HINT_REVERSIBLE_CHECKPOINT", "stage": "v0.1", "group": "hint" }
+  },
+  "vipc_header_v1": {
+    "schema": "vipc.unified-header.v1",
+    "endian": "little",
+    "total_bytes": 32,
+    "magic_u16": "0x5649",
+    "magic_ascii": "VI",
+    "version_u8": 1,
+    "canonical_struct": "SAVCE/libsavce_core/include/vipc_transport.h::vipc_header_t",
+    "fields": [
+      { "name": "magic", "offset": 0, "size": 2, "type": "uint16" },
+      { "name": "version", "offset": 2, "size": 1, "type": "uint8" },
+      { "name": "flags", "offset": 3, "size": 1, "type": "uint8" },
+      { "name": "msg_type", "offset": 4, "size": 2, "type": "uint16" },
+      { "name": "payload_len", "offset": 6, "size": 2, "type": "uint16" },
+      { "name": "monotonic_nonce", "offset": 8, "size": 8, "type": "uint64" },
+      { "name": "etag_pin", "offset": 16, "size": 8, "type": "uint64" },
+      { "name": "f2_syndrome", "offset": 24, "size": 4, "type": "uint32" },
+      { "name": "crc32c", "offset": 28, "size": 4, "type": "uint32" }
+    ]
+  },
+  "seal_schema_ids": {
+    "1": { "tag": "istar8_2i_u64", "bytes": 8, "owner": "I_star" },
+    "2": { "tag": "sl2_z32_lane8", "bytes": 128, "owner": "VLD Genomic-Algebra/integrity.py" },
+    "3": { "tag": "arx_involution_u32x8", "bytes": 32, "owner": "VLD Genomic-Algebra/gtn_container.py" },
+    "4": { "tag": "vl_holonomy_envelope_v1", "bytes": 32, "owner": "The Virtual Layer" }
+  },
+  "k3_wire_normalization": {
+    "canonical_strings": ["false", "unknown", "true"],
+    "vld_alias": { "indeterminate": "unknown" },
+    "vl_enum": { "FALSE": 0, "UNKNOWN": 1, "TRUE": 2 },
+    "savce_enum": { "FALSE": 0, "TRUE": 1, "UNKNOWN": 2 }
+  }
+}

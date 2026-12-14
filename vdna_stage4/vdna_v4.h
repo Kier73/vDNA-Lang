@@ -81,7 +81,7 @@
 
 /* Zero-Copy Binary AI-to-AI Wire Frame Header (32 bytes exact) */
 typedef struct __attribute__((packed)) {
-    uint8_t  magic[4];      /* "vIPC" */
+    uint8_t  magic[4];      /* "vIPC" (legacy Stage 4 frame) */
     uint8_t  frame_type;    /* 1=STRAND, 2=QUORUM_VOTE, 3=CHECKPOINT, 4=K5_SURGERY */
     uint8_t  peer_id;       /* 0..4 in K5 quorum */
     uint16_t flags;         /* capability / gauge flags */
@@ -90,6 +90,22 @@ typedef struct __attribute__((packed)) {
     uint64_t etag_u64;      /* strong ETag / round nonce */
     uint64_t f2_syndrome;   /* F2 affine observer syndrome over payload */
 } vdna_ipc_hdr_t;
+
+/* Canonical Unified 32-byte vIPC Header (vipc.unified-header.v1, matches SAVCE vipc_header_t) */
+typedef struct __attribute__((packed)) {
+    uint16_t magic;           /* 0x5649 ('V','I') */
+    uint8_t  version;         /* 1 */
+    uint8_t  flags;           /* capability / checkpoint flags */
+    uint16_t msg_type;        /* 1=DATA/STRAND, 2=ACK/VOTE, 3=PING, 4=CHECKPOINT */
+    uint16_t payload_len;     /* bytes following header (<= 65504) */
+    uint64_t monotonic_nonce; /* strict monotonic frame nonce */
+    uint64_t etag_pin;        /* strong ETag pin */
+    uint32_t f2_syndrome;     /* F2 affine parity syndrome */
+    uint32_t crc32c;          /* Castagnoli CRC32C */
+} vdna_vipc_v1_hdr_t;
+
+_Static_assert(sizeof(vdna_ipc_hdr_t) == 32u, "vdna_ipc_hdr_t must be 32 bytes");
+_Static_assert(sizeof(vdna_vipc_v1_hdr_t) == 32u, "vdna_vipc_v1_hdr_t must be 32 bytes");
 
 /* Compact Stack-Allocated Execution Result (0 malloc) */
 typedef enum {

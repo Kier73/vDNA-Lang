@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 81,
+  "file_count": 83,
   "files": [
     {
       "bytes": 100,
@@ -66,6 +66,16 @@
       "bytes": 8458,
       "path": "README.md",
       "sha256": "e27e7b9e3c8909b910c177ca8cc98679c4c615ce1c9ca84cf13a07dc7d44bb84"
+    },
+    {
+      "bytes": 10781,
+      "path": "isa_registry.json",
+      "sha256": "1b0af4ba51bb730e06aebc30b00e30059a99ebad3cd8f4559b8a5681e5058450"
+    },
+    {
+      "bytes": 1368,
+      "path": "reference/stage1/README.md",
+      "sha256": "13b7fddbd930b14c60c541949cd2eaac08d88c3e553fb596a66b21c276461bee"
     },
     {
       "bytes": 93,
@@ -248,11 +258,6 @@
       "sha256": "e2ece82001a2dd5ab1c57fbe0236d72724b284ac0b0843855c7f3829fe1b1aee"
     },
     {
-      "bytes": 1368,
-      "path": "reference/stage1/README.md",
-      "sha256": "13b7fddbd930b14c60c541949cd2eaac08d88c3e553fb596a66b21c276461bee"
-    },
-    {
       "bytes": 8967,
       "path": "reference/stage1/stage1_certification_receipt.json",
       "sha256": "517b8c9da9813339bea63edb2fba71bf1ccd42f409ffc10a5770e86e6319d4e8"
@@ -271,6 +276,11 @@
       "bytes": 1835,
       "path": "reference/stage1/vdna_audit.py",
       "sha256": "e4525c6680b95851638c070e5913e05d419c604d9d9b58ebdc4bb33ed1a98141"
+    },
+    {
+      "bytes": 1262,
+      "path": "reference/stage1/vdna_q16_mul_tie_even.v",
+      "sha256": "a6a4e4bf71568ca53cc18cff5f3fdd01fab86d9c8ec46d48f7b373b36b031b2d"
     },
     {
       "bytes": 44682,
@@ -308,9 +318,19 @@
       "sha256": "3a79ca1da5bf0a5875d56a71ba390f7c65042a6015e9875045b32f436225dfae"
     },
     {
-      "bytes": 85,
-      "path": "vdna_stage4/lean4/lakefile.lean",
-      "sha256": "1b831cc94128d2a5cf9d3610792d7a27029976492ebd9b4f149b7d1f269ba783"
+      "bytes": 1744,
+      "path": "vdna_stage4/README.md",
+      "sha256": "5375c4ab4317aa0d19e82ba665d454f07095e326652bcb55f2f34e825e976d1b"
+    },
+    {
+      "bytes": 4927,
+      "path": "vdna_stage4/VDNA_AI_BOOTSTRAP.json",
+      "sha256": "294c8fa3b16686182b3c9c7a7b77fffa536bc38a6c6cae0fcdc57ecbee543096"
+    },
+    {
+      "bytes": 185,
+      "path": "vdna_stage4/lean4/VDNA.lean",
+      "sha256": "26195575adde415419cae330f5fa4ff67e8e6a061efb15aa037ecc7f8efe1827"
     },
     {
       "bytes": 1174,
@@ -343,14 +363,9 @@
       "sha256": "bad126a0cec721cf3cc3ddebaf5750bf26a4ca2237dff08f6796b0cc442d6da8"
     },
     {
-      "bytes": 185,
-      "path": "vdna_stage4/lean4/VDNA.lean",
-      "sha256": "26195575adde415419cae330f5fa4ff67e8e6a061efb15aa037ecc7f8efe1827"
-    },
-    {
-      "bytes": 1744,
-      "path": "vdna_stage4/README.md",
-      "sha256": "5375c4ab4317aa0d19e82ba665d454f07095e326652bcb55f2f34e825e976d1b"
+      "bytes": 85,
+      "path": "vdna_stage4/lean4/lakefile.lean",
+      "sha256": "1b831cc94128d2a5cf9d3610792d7a27029976492ebd9b4f149b7d1f269ba783"
     },
     {
       "bytes": 3770,
@@ -361,11 +376,6 @@
       "bytes": 50684,
       "path": "vdna_stage4/vdna_2i_tables.h",
       "sha256": "703ee90ce36cab701a8cd302ef19b3913ccc2e52e454f1ccb277f2e350eb2bee"
-    },
-    {
-      "bytes": 4927,
-      "path": "vdna_stage4/VDNA_AI_BOOTSTRAP.json",
-      "sha256": "294c8fa3b16686182b3c9c7a7b77fffa536bc38a6c6cae0fcdc57ecbee543096"
     },
     {
       "bytes": 6661,
@@ -393,9 +403,9 @@
       "sha256": "e334ae20accd2778a2c07a515d0dd0f0285c6c2209863b842a2266635e9e169f"
     },
     {
-      "bytes": 14693,
+      "bytes": 15595,
       "path": "vdna_stage4/vdna_v4.h",
-      "sha256": "b214dc75dfb07d817349bddddf1af8f4d10d67e3fdeda4522c7ca001f89e3238"
+      "sha256": "e507d21bb611967014d6e6dee8869ef26ffcc1f9402868751b59e1d6502857f2"
     },
     {
       "bytes": 17881,
@@ -408,9 +418,9 @@
       "sha256": "cc4aeee712cea9d08712373758093ab3791b820da88deb489cf02002ef73317b"
     }
   ],
-  "manifest_sha256": "3d453d619840860ffaf38210555bb0d81d2197425c90f671f03f22c2bec454d4",
+  "manifest_sha256": "0fa9e468352ffa35249aeec3d5fafa3d1f6b7fc1cc227dce1a0ca2f36aad6eb3",
   "max_file_bytes": 73972,
   "repo": "Kier73/vDNA-Lang",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 739620
+  "total_bytes": 768220
 }

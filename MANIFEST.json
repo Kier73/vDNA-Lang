@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 83,
+  "file_count": 84,
   "files": [
     {
       "bytes": 100,
@@ -298,9 +298,9 @@
       "sha256": "ccf1c5ec7467884ece8e3a0844a9cf755b3e326dd5c7373402b0df46c39b10de"
     },
     {
-      "bytes": 11695,
+      "bytes": 11778,
       "path": "tests/test_vdna_conformance.py",
-      "sha256": "708e9f35e3b4a2845ee6fd4b62ddc2e878888e36e668f06599ac882239781545"
+      "sha256": "d42e511fa460024eaba216f8cbb3f6c0cf5ea9225a2e443c120cb52d555404c0"
     },
     {
       "bytes": 73972,
@@ -328,9 +328,9 @@
       "sha256": "294c8fa3b16686182b3c9c7a7b77fffa536bc38a6c6cae0fcdc57ecbee543096"
     },
     {
-      "bytes": 185,
+      "bytes": 218,
       "path": "vdna_stage4/lean4/VDNA.lean",
-      "sha256": "26195575adde415419cae330f5fa4ff67e8e6a061efb15aa037ecc7f8efe1827"
+      "sha256": "b4c38aea75aa0df4c2ed73aa74723ef44b68bc019d3547a5649679bde8128ad6"
     },
     {
       "bytes": 1174,
@@ -356,6 +356,11 @@
       "bytes": 1719,
       "path": "vdna_stage4/lean4/VDNA/MembraneSheafIsolation.lean",
       "sha256": "8f4adcde4425c41c8d2889b1776f22621f5c0300d7e274298f3e308525b9bb6e"
+    },
+    {
+      "bytes": 24740,
+      "path": "vdna_stage4/lean4/VDNA/Q16LoweringSoundness.lean",
+      "sha256": "6986101e4757bf557d65758debfe110129bc835b8ab9f8e9978e177c314cd226"
     },
     {
       "bytes": 944,
@@ -418,9 +423,9 @@
       "sha256": "cc4aeee712cea9d08712373758093ab3791b820da88deb489cf02002ef73317b"
     }
   ],
-  "manifest_sha256": "0fa9e468352ffa35249aeec3d5fafa3d1f6b7fc1cc227dce1a0ca2f36aad6eb3",
+  "manifest_sha256": "b84b142d8b47f541f5340e21f1a8e3d9050bcc0e264540ce5231511c3d7fba03",
   "max_file_bytes": 73972,
   "repo": "Kier73/vDNA-Lang",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 768220
+  "total_bytes": 793076
 }

@@ -82,7 +82,8 @@ class TestVDNALangConformance(unittest.TestCase):
     def test_lean4_static_zero_sorry_zero_axiom_zero_float(self):
         lean_dir = STAGE4 / "lean4" / "VDNA"
         lean_files = sorted(lean_dir.glob("*.lean"))
-        self.assertEqual(len(lean_files), 6)
+        self.assertEqual(len(lean_files), 7)
+        self.assertIn("Q16LoweringSoundness.lean", [lf.name for lf in lean_files])
         for lf in lean_files:
             txt = lf.read_text(encoding="utf-8")
             # Strip Lean block comments /- ... -/ and line comments -- ...

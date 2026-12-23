@@ -358,9 +358,9 @@
       "sha256": "8f4adcde4425c41c8d2889b1776f22621f5c0300d7e274298f3e308525b9bb6e"
     },
     {
-      "bytes": 24740,
+      "bytes": 27558,
       "path": "vdna_stage4/lean4/VDNA/Q16LoweringSoundness.lean",
-      "sha256": "6986101e4757bf557d65758debfe110129bc835b8ab9f8e9978e177c314cd226"
+      "sha256": "8cf912d4e862d22cf1d0075f8698c446a26eec2805e5040ff96bac3d27b58833"
     },
     {
       "bytes": 944,

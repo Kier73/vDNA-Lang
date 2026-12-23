@@ -462,12 +462,14 @@ theorem foldMacQ16_update_disjoint
       simp only [foldMacQ16, updateSlot, hne, ↓reduceIte]
       exact ih (q16MacTieEven acc w (slots ((inBase + j) % 32))) htl
 
-/-- Exact emitted bytecode for a sequence of neurons writing into consecutive slots `outBase + idx`. -/
-def emitNeurons (inBase outBase : Nat) : Nat → List NeuronSpec → List VDNAOp
+/-- Exact emitted bytecode for a sequence of neurons writing into consecutive slots `outBase + idx`.
+    When `isLast = true` (final layer of `tempsynth/lowering.py:lower_q16_to_vdna`), each neuron
+    emits `[.dup, .slotSet (outBase + idx)]`, placing outputs BOTH on the stack AND in `output_slots`. -/
+def emitNeurons (inBase outBase : Nat) (isLast : Bool) : Nat → List NeuronSpec → List VDNAOp
   | _, [] => []
   | idx, n :: rest =>
-      emitNeuron inBase n.terms n.bias n.act (outBase + idx) false ++
-      emitNeurons inBase outBase (idx + 1) rest
+      emitNeuron inBase n.terms n.bias n.act (outBase + idx) isLast ++
+      emitNeurons inBase outBase isLast (idx + 1) rest
 
 /-- Exact reference slot state produced by evaluating a layer from frozen input `initSlots`. -/
 def evalNeuronsSlots (inBase outBase : Nat) (initSlots : SlotBank) :
@@ -477,19 +479,31 @@ def evalNeuronsSlots (inBase outBase : Nat) (initSlots : SlotBank) :
       let y := evalNeuronQ16 inBase initSlots n.terms n.bias n.act
       evalNeuronsSlots inBase outBase initSlots (idx + 1) rest (updateSlot cur (outBase + idx) y)
 
-/-- **Theorem 4 (Full Layer Ping-Pong Soundness):**
-    Executing `emitNeurons inBase outBase idx neurons` on disjoint ping-pong banks writes every
-    neuron's exact reference output `evalNeuronQ16 inBase initSlots` into `slots[outBase + idx + k]`
-    without mutating the input bank or leaving residual stack items. -/
+/-- Exact reference stack state after evaluating a layer (`isLast = true` pushes each neuron's
+    output `y_0, ..., y_{m-1}` onto `stk`, leaving `y_{m-1}` at the top of the stack). -/
+def evalNeuronsStack (inBase : Nat) (initSlots : SlotBank) (isLast : Bool) :
+    List NeuronSpec → List Int → List Int
+  | [], stk => stk
+  | n :: rest, stk =>
+      let y := evalNeuronQ16 inBase initSlots n.terms n.bias n.act
+      evalNeuronsStack inBase initSlots isLast rest (if isLast then y :: stk else stk)
+
+/-- **Theorem 4 (Full Layer Ping-Pong Soundness — Intermediate & Final Layers):**
+    Executing `emitNeurons inBase outBase isLast idx neurons` on disjoint ping-pong banks writes
+    every neuron's exact reference output `evalNeuronQ16 inBase initSlots` into
+    `slots[outBase + idx + k]` without mutating the input bank, AND leaves the exact expected
+    stack (`stk` for intermediate layers `isLast = false`, or `y_{m-1} :: ... :: y_0 :: stk` for
+    the final layer `isLast = true`). -/
 theorem emitNeurons_sound
     (inBase outBase : Nat) (hdisj : disjointBanks inBase outBase)
-    (initSlots : SlotBank) :
+    (initSlots : SlotBank) (isLast : Bool) :
     ∀ (idx : Nat) (neurons : List NeuronSpec) (stk : List Int) (curSlots : SlotBank),
       (∀ j, j < 16 → curSlots ((inBase + j) % 32) = initSlots ((inBase + j) % 32)) →
       idx + neurons.length ≤ 16 →
       (∀ n ∈ neurons, isInt32 n.bias ∧ termsInBank n.terms) →
-      execProg (emitNeurons inBase outBase idx neurons) stk curSlots =
-        some (stk, evalNeuronsSlots inBase outBase initSlots idx neurons curSlots) := by
+      execProg (emitNeurons inBase outBase isLast idx neurons) stk curSlots =
+        some (evalNeuronsStack inBase initSlots isLast neurons stk,
+              evalNeuronsSlots inBase outBase initSlots idx neurons curSlots) := by
   intro idx neurons
   induction neurons generalizing idx with
   | nil =>
@@ -525,9 +539,9 @@ theorem emitNeurons_sound
           evalNeuronQ16 inBase initSlots n.terms n.bias n.act := by
         unfold evalNeuronQ16
         rw [hfold_eq]
-      unfold emitNeurons evalNeuronsSlots
+      unfold emitNeurons evalNeuronsSlots evalNeuronsStack
       rw [execProg_append]
-      have hstep := emitNeuron_sound inBase n.terms n.bias hn.1 n.act (outBase + idx) false stk curSlots
+      have hstep := emitNeuron_sound inBase n.terms n.bias hn.1 n.act (outBase + idx) isLast stk curSlots
       dsimp only at hstep
       rw [hstep, hneuron_eq]
       dsimp only
@@ -539,7 +553,7 @@ theorem emitNeurons_sound
         have hne : (inBase + j) % 32 ≠ (outBase + idx) % 32 := hdisj j idx hj hidx_lt
         simp only [updateSlot, hne, ↓reduceIte]
         exact hagree j hj
-      exact ih (idx + 1) stk _ hagree' hlen' hrest
+      exact ih (idx + 1) _ _ hagree' hlen' hrest
 
 /-- Alternating ping-pong bank layout for arbitrary-depth `Q16Network` lowering (`0 ↔ 16`). -/
 def pingPongBase (layerIdx : Nat) : Nat :=
@@ -556,12 +570,16 @@ theorem pingPong_disjoint (layerIdx : Nat) :
     simp only [h, h1, ↓reduceIte]
     exact bank_16_0_disjoint
 
-/-- Multi-layer `Q16Network` emission matching `tempsynth/lowering.py:lower_q16_to_vdna`. -/
+/-- Multi-layer `Q16Network` emission matching `tempsynth/lowering.py:lower_q16_to_vdna` line-for-line:
+    intermediate layers emit `isLast = false` (`SLOT_SET` only); the final layer emits `isLast = true`
+    (`DUP; SLOT_SET`), leaving outputs both on the ribosome stack and in `output_slots`. -/
 def emitNetwork : Nat → List (List NeuronSpec) → List VDNAOp
   | _, [] => []
-  | layerIdx, layer :: rest =>
-      emitNeurons (pingPongBase layerIdx) (pingPongBase (layerIdx + 1)) 0 layer ++
-      emitNetwork (layerIdx + 1) rest
+  | layerIdx, [lastLayer] =>
+      emitNeurons (pingPongBase layerIdx) (pingPongBase (layerIdx + 1)) true 0 lastLayer
+  | layerIdx, layer :: nextLayer :: rest =>
+      emitNeurons (pingPongBase layerIdx) (pingPongBase (layerIdx + 1)) false 0 layer ++
+      emitNetwork (layerIdx + 1) (nextLayer :: rest)
 
 /-- Reference multi-layer `Q16Network` slot bank state. -/
 def evalNetworkSlots : Nat → List (List NeuronSpec) → SlotBank → SlotBank
@@ -570,16 +588,32 @@ def evalNetworkSlots : Nat → List (List NeuronSpec) → SlotBank → SlotBank
       let slots' := evalNeuronsSlots (pingPongBase layerIdx) (pingPongBase (layerIdx + 1)) slots 0 layer slots
       evalNetworkSlots (layerIdx + 1) rest slots'
 
-/-- **Theorem 5 (Arbitrary-Depth `Q16Network` -> vDNA-Lang ISA Equivalence):**
+/-- Reference multi-layer `Q16Network` final stack state (final layer outputs pushed onto `stk`). -/
+def evalNetworkStack : Nat → List (List NeuronSpec) → List Int → SlotBank → List Int
+  | _, [], stk, _ => stk
+  | layerIdx, [lastLayer], stk, slots =>
+      evalNeuronsStack (pingPongBase layerIdx) slots true lastLayer stk
+  | layerIdx, layer :: nextLayer :: rest, stk, slots =>
+      let slots' := evalNeuronsSlots (pingPongBase layerIdx) (pingPongBase (layerIdx + 1)) slots 0 layer slots
+      evalNetworkStack (layerIdx + 1) (nextLayer :: rest) stk slots'
+
+theorem evalNeuronsStack_false (inBase : Nat) (initSlots : SlotBank) :
+    ∀ (neurons : List NeuronSpec) (stk : List Int),
+      evalNeuronsStack inBase initSlots false neurons stk = stk
+  | [], _ => rfl
+  | _ :: rest, stk => evalNeuronsStack_false inBase initSlots rest stk
+
+/-- **Theorem 5 (Arbitrary-Depth `Q16Network` -> vDNA-Lang ISA Equivalence — Slots AND Stack):**
     For EVERY well-typed `Q16Network` (any depth `L`, any width ≤ 16 per layer, any `Int32`
     weights/biases, any mix of `{linear, relu, step, hard_tanh, pwl_tanh}` activations) and EVERY
-    input vector loaded in slots `[0..15]`, executing the lowered vDNA-Lang program produces the
-    EXACT bit-identical final slot bank as `tempsynth/q16.py:Q16Network.run_q16`. -/
+    input vector loaded in slots `[0..15]`, executing the lowered vDNA-Lang program produces BOTH
+    the EXACT bit-identical final slot bank AND the EXACT bit-identical final output stack as
+    `tempsynth/q16.py:Q16Network.run_q16` + `tempsynth/lowering.py:lower_q16_to_vdna`. -/
 theorem emitNetwork_sound :
     ∀ (layerIdx : Nat) (layers : List (List NeuronSpec)) (stk : List Int) (slots : SlotBank),
       (∀ layer ∈ layers, layer.length ≤ 16 ∧ ∀ n ∈ layer, isInt32 n.bias ∧ termsInBank n.terms) →
       execProg (emitNetwork layerIdx layers) stk slots =
-        some (stk, evalNetworkSlots layerIdx layers slots) := by
+        some (evalNetworkStack layerIdx layers stk slots, evalNetworkSlots layerIdx layers slots) := by
   intro layerIdx layers
   induction layers generalizing layerIdx with
   | nil =>
@@ -588,16 +622,24 @@ theorem emitNetwork_sound :
   | cons layer rest ih =>
       intro stk slots hall
       have hlayer := hall layer (List.mem_cons_self ..)
-      have hrest : ∀ l ∈ rest, l.length ≤ 16 ∧ ∀ n ∈ l, isInt32 n.bias ∧ termsInBank n.terms :=
-        fun l hl => hall l (List.mem_cons_of_mem _ hl)
-      unfold emitNetwork evalNetworkSlots
-      rw [execProg_append]
-      have hstep := emitNeurons_sound
-        (pingPongBase layerIdx) (pingPongBase (layerIdx + 1))
-        (pingPong_disjoint layerIdx) slots 0 layer stk slots
-        (fun _ _ => rfl) (by omega) hlayer.2
-      rw [hstep]
-      exact ih (layerIdx + 1) stk _ hrest
+      cases rest with
+      | nil =>
+          unfold emitNetwork evalNetworkStack evalNetworkSlots
+          exact emitNeurons_sound
+            (pingPongBase layerIdx) (pingPongBase (layerIdx + 1))
+            (pingPong_disjoint layerIdx) slots true 0 layer stk slots
+            (fun _ _ => rfl) (by omega) hlayer.2
+      | cons nextLayer tail =>
+          have hrest : ∀ l ∈ (nextLayer :: tail), l.length ≤ 16 ∧ ∀ n ∈ l, isInt32 n.bias ∧ termsInBank n.terms :=
+            fun l hl => hall l (List.mem_cons_of_mem _ hl)
+          unfold emitNetwork evalNetworkStack evalNetworkSlots
+          rw [execProg_append]
+          have hstep := emitNeurons_sound
+            (pingPongBase layerIdx) (pingPongBase (layerIdx + 1))
+            (pingPong_disjoint layerIdx) slots false 0 layer stk slots
+            (fun _ _ => rfl) (by omega) hlayer.2
+          rw [hstep, evalNeuronsStack_false]
+          exact ih (layerIdx + 1) stk _ hrest
 
 end Q16LoweringSoundness
 end VDNA

@@ -1,0 +1,335 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11"
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vdna_multitile_runner:run_multitile_wasm_transform",
+      "id": "vdna_multitile_callable",
+      "kind": "python_callable",
+      "path": "vdna_stage4/vdna_multitile_runner.py",
+      "pythonpath": [
+        "vdna_stage4",
+        "reference/stage1"
+      ],
+      "sha256": "1a819a0d35e49e0e6e32512ce3b5da8693c3327b9821a22a1953756b341d2711"
+    },
+    {
+      "entrypoint": [
+        "{python}",
+        "{artifact_path}"
+      ],
+      "id": "vdna_multitile_cli",
+      "kind": "cli_command",
+      "path": "vdna_stage4/vdna_multitile_runner.py",
+      "pythonpath": [
+        "vdna_stage4",
+        "reference/stage1"
+      ],
+      "sha256": "1a819a0d35e49e0e6e32512ce3b5da8693c3327b9821a22a1953756b341d2711"
+    },
+    {
+      "entrypoint": "vdna_mt_exec_rs_buf",
+      "id": "vdna_multitile_wasm",
+      "kind": "wasm_module",
+      "path": "vdna_stage4/vdna_multitile_v4.wasm",
+      "sha256": "3fcc72e82eb2142e30a31ff02377903f52bdb60e386e363e4ee8f5c3328c6b94"
+    },
+    {
+      "id": "vdna_multitile_node_runner",
+      "kind": "data_artifact",
+      "path": "vdna_stage4/vdna_multitile_runner.mjs",
+      "sha256": "90016e371ef718cdc1670dbe7d18e94f6bf4cb25dfe1f4a7155bdba7a7917700"
+    }
+  ],
+  "identity": "vdna.multitile-wasm-transform",
+  "input_contract": {
+    "properties": {
+      "faults": {
+        "items": {
+          "properties": {
+            "block": {
+              "min": 0,
+              "type": "integer"
+            },
+            "offset": {
+              "max": 31,
+              "min": 0,
+              "type": "integer"
+            },
+            "xor": {
+              "max": 255,
+              "min": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "block",
+            "offset",
+            "xor"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "init_L": {
+        "max": 119,
+        "min": 0,
+        "type": "integer"
+      },
+      "init_R": {
+        "max": 119,
+        "min": 0,
+        "type": "integer"
+      },
+      "input_vec": {
+        "items": {
+          "type": "integer"
+        },
+        "min_items": 33,
+        "type": "array"
+      },
+      "stages": {
+        "items": {
+          "properties": {
+            "opcode": {
+              "max": 5,
+              "min": 1,
+              "type": "integer"
+            },
+            "param0": {
+              "type": "integer"
+            },
+            "param1": {
+              "type": "integer"
+            },
+            "seed": {
+              "min": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "opcode"
+          ],
+          "type": "object"
+        },
+        "max_items": 16,
+        "min_items": 1,
+        "type": "array"
+      },
+      "verify_unhealable_3byte_fault": {
+        "type": "boolean"
+      },
+      "width": {
+        "max": 2048,
+        "min": 33,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "width",
+      "stages",
+      "input_vec"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "zero-float-wasm-execution",
+    "goal": "Execute arbitrarily wide (>32-slot) zero-float multi-tile transformations inside one zero-import WASM call with live RS(32,28) byte-corruption self-healing, reversible 2I-Feistel tile carry, and dual Python/Node receipt verification.",
+    "operations": [
+      "multitile_wasm_transform",
+      "rs32_28_fault_heal",
+      "zero_float_layer_eval"
+    ],
+    "tags": [
+      "vdna",
+      "wasm",
+      "zero-import",
+      "multitile",
+      "zero-float",
+      "rs32-28",
+      "feistel-2i",
+      "fwht"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Strictly zero floating-point tokens",
+      "field": "contains_float",
+      "id": "inv.zero_float",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "description": "WASM module has exactly 0 host imports",
+      "field": "wasm_import_count",
+      "id": "inv.zero_import_wasm",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "description": "Multi-tile width breaks 32-slot ceiling (tile_count >= 2)",
+      "field": "tile_count",
+      "id": "inv.multi_tile",
+      "op": "ge",
+      "value": 2
+    },
+    {
+      "description": "Bit-exact Python vs 0-import WASM parity",
+      "field": "bit_exact_py_wasm",
+      "id": "inv.py_wasm_parity",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "RS(32,28) heals up to 2 byte faults per block bit-exactly",
+      "field": "bit_exact_fault_healing",
+      "id": "inv.rs_healing",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "RS(32,28) refuses 3-byte single-block corruption fail-closed",
+      "field": "unhealable_3byte_refused",
+      "id": "inv.rs_fail_closed",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "Dual Python + Node zero-float receipt audit passes",
+      "field": "dual_audit_pass",
+      "id": "inv.dual_audit",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "Canonical SHA-256 output digest",
+      "field": "output_sha256",
+      "id": "inv.output_sha256",
+      "op": "sha256_hex"
+    }
+  ],
+  "output_contract": {
+    "properties": {
+      "bit_exact_fault_healing": {
+        "type": "boolean"
+      },
+      "bit_exact_py_wasm": {
+        "type": "boolean"
+      },
+      "contains_float": {
+        "type": "boolean"
+      },
+      "dual_audit_pass": {
+        "type": "boolean"
+      },
+      "output_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "output_vec": {
+        "items": {
+          "type": "integer"
+        },
+        "type": "array"
+      },
+      "receipt_digest": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "rs_blocks_total": {
+        "min": 1,
+        "type": "integer"
+      },
+      "rs_bytes_healed": {
+        "min": 0,
+        "type": "integer"
+      },
+      "stages_executed": {
+        "min": 1,
+        "type": "integer"
+      },
+      "status": {
+        "enum": [
+          "verified",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "tile_count": {
+        "min": 2,
+        "type": "integer"
+      },
+      "unhealable_3byte_refused": {
+        "type": "boolean"
+      },
+      "wasm_bytes": {
+        "min": 1,
+        "type": "integer"
+      },
+      "wasm_import_count": {
+        "max": 0,
+        "min": 0,
+        "type": "integer"
+      },
+      "width": {
+        "min": 33,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "contains_float",
+      "status",
+      "width",
+      "tile_count",
+      "stages_executed",
+      "wasm_bytes",
+      "wasm_import_count",
+      "rs_blocks_total",
+      "rs_bytes_healed",
+      "output_sha256",
+      "bit_exact_py_wasm",
+      "bit_exact_fault_healing",
+      "unhealable_3byte_refused",
+      "dual_audit_pass",
+      "receipt_digest",
+      "output_vec"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73 <kier73research@gmail.com>",
+    "created_at": "2026-12-29T16:00:00Z",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "35b9e4c8560d0b1bc646ec076749d4a282816d6e715e773c0fedd3a16bffb314",
+    "source_repository": "vDNA-Lang"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 67108864,
+    "max_wall_seconds": 30,
+    "network_policy": "none"
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "vDNA-Lang",
+  "source_revision": "1edd516965d8a05463128b71dcc8745ba2fffcd8",
+  "verification_evidence": {
+    "failed_count": 0,
+    "passed": true,
+    "protocol": "Multi-tile (>32-slot) 0-import WASM + 3-ISA native C11 + Python parity + RS(32,28) fault-healing + dual Python/Node audit",
+    "status": "verified",
+    "suite": "tests/test_vdna_multitile_wasm.py"
+  },
+  "version": "1.0.0"
+}

@@ -314,7 +314,7 @@
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:00:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "35b9e4c8560d0b1bc646ec076749d4a282816d6e715e773c0fedd3a16bffb314",
+    "envelope_sha256": "aba44f01071dffa3f81cce00b7c00d56f2d39a703b528ec0027e8c3591e48402",
     "source_repository": "vDNA-Lang"
   },
   "resource_requirements": {

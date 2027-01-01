@@ -46,11 +46,11 @@
       "sha256": "3fcc72e82eb2142e30a31ff02377903f52bdb60e386e363e4ee8f5c3328c6b94"
     },
     {
+      "entrypoint": "vdna_stage4/vdna_multitile_runner.mjs",
       "id": "vdna_multitile_node_runner",
       "kind": "data_artifact",
       "path": "vdna_stage4/vdna_multitile_runner.mjs",
-      "sha256": "90016e371ef718cdc1670dbe7d18e94f6bf4cb25dfe1f4a7155bdba7a7917700",
-      "entrypoint": "vdna_stage4/vdna_multitile_runner.mjs"
+      "sha256": "90016e371ef718cdc1670dbe7d18e94f6bf4cb25dfe1f4a7155bdba7a7917700"
     }
   ],
   "identity": "vdna.multitile-wasm-transform",
@@ -148,12 +148,12 @@
     "created_at": "2026-12-29T16:00:00Z",
     "created_by": "Kier73 <kier73research@gmail.com>",
     "digest_algorithm": "sha256",
+    "envelope_sha256": "825b836beef0a15622af3489209dbce070a8abcd715a90880af92a2282a0cbdc",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "source_repository": "vDNA-Lang",
     "source_revision": "6cb7985e6124ef72f69492e0b415b73d44a7e133",
-    "supersedes": null,
-    "envelope_sha256": "d2a2e3ecfb9e1c1a85a111aae5887f57daa90b56189b7a8d3e8fce97c88516fa"
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,

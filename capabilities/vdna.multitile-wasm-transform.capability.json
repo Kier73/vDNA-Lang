@@ -51,96 +51,23 @@
   ],
   "identity": "vdna.multitile-wasm-transform",
   "input_contract": {
-    "properties": {
-      "faults": {
-        "items": {
-          "properties": {
-            "block": {
-              "min": 0,
-              "type": "integer"
-            },
-            "offset": {
-              "max": 31,
-              "min": 0,
-              "type": "integer"
-            },
-            "xor": {
-              "max": 255,
-              "min": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "block",
-            "offset",
-            "xor"
-          ],
-          "type": "object"
-        },
-        "type": "array"
-      },
-      "init_L": {
-        "max": 119,
-        "min": 0,
-        "type": "integer"
-      },
-      "init_R": {
-        "max": 119,
-        "min": 0,
-        "type": "integer"
-      },
-      "input_vec": {
-        "items": {
-          "type": "integer"
-        },
-        "min_items": 33,
-        "type": "array"
-      },
-      "stages": {
-        "items": {
-          "properties": {
-            "opcode": {
-              "max": 5,
-              "min": 1,
-              "type": "integer"
-            },
-            "param0": {
-              "type": "integer"
-            },
-            "param1": {
-              "type": "integer"
-            },
-            "seed": {
-              "min": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "opcode"
-          ],
-          "type": "object"
-        },
-        "max_items": 16,
-        "min_items": 1,
-        "type": "array"
-      },
-      "verify_unhealable_3byte_fault": {
-        "type": "boolean"
-      },
-      "width": {
-        "max": 2048,
-        "min": 33,
-        "type": "integer"
-      }
-    },
-    "required": [
-      "width",
-      "stages",
-      "input_vec"
-    ],
     "schema": "vl.contract.v1",
-    "type": "object",
-    "media_type": "application/json"
+    "media_type": "application/json",
+    "required_fields": [
+      "input_vec",
+      "stages",
+      "width"
+    ],
+    "field_types": {
+      "faults": "list",
+      "init_L": "int",
+      "init_R": "int",
+      "input_vec": "list",
+      "stages": "list",
+      "verify_unhealable_3byte_fault": "bool",
+      "width": "int"
+    },
+    "required_invariants": []
   },
   "intention": {
     "domain": "zero-float-wasm-execution",
@@ -162,159 +89,61 @@
     ]
   },
   "invariants": [
-    {
-      "description": "Strictly zero floating-point tokens",
-      "field": "contains_float",
-      "id": "inv.zero_float",
-      "op": "eq",
-      "value": false
-    },
-    {
-      "description": "WASM module has exactly 0 host imports",
-      "field": "wasm_import_count",
-      "id": "inv.zero_import_wasm",
-      "op": "eq",
-      "value": 0
-    },
-    {
-      "description": "Multi-tile width breaks 32-slot ceiling (tile_count >= 2)",
-      "field": "tile_count",
-      "id": "inv.multi_tile",
-      "op": "ge",
-      "value": 2
-    },
-    {
-      "description": "Bit-exact Python vs 0-import WASM parity",
-      "field": "bit_exact_py_wasm",
-      "id": "inv.py_wasm_parity",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "RS(32,28) heals up to 2 byte faults per block bit-exactly",
-      "field": "bit_exact_fault_healing",
-      "id": "inv.rs_healing",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "RS(32,28) refuses 3-byte single-block corruption fail-closed",
-      "field": "unhealable_3byte_refused",
-      "id": "inv.rs_fail_closed",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Dual Python + Node zero-float receipt audit passes",
-      "field": "dual_audit_pass",
-      "id": "inv.dual_audit",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Canonical SHA-256 output digest",
-      "field": "output_sha256",
-      "id": "inv.output_sha256",
-      "op": "sha256_hex"
-    }
+    "inv.dual_audit",
+    "inv.multi_tile",
+    "inv.output_sha256",
+    "inv.py_wasm_parity",
+    "inv.rs_fail_closed",
+    "inv.rs_healing",
+    "inv.zero_float",
+    "inv.zero_import_wasm"
   ],
   "output_contract": {
-    "properties": {
-      "bit_exact_fault_healing": {
-        "type": "boolean"
-      },
-      "bit_exact_py_wasm": {
-        "type": "boolean"
-      },
-      "contains_float": {
-        "type": "boolean"
-      },
-      "dual_audit_pass": {
-        "type": "boolean"
-      },
-      "output_sha256": {
-        "max_length": 64,
-        "min_length": 64,
-        "type": "string"
-      },
-      "output_vec": {
-        "items": {
-          "type": "integer"
-        },
-        "type": "array"
-      },
-      "receipt_digest": {
-        "max_length": 64,
-        "min_length": 64,
-        "type": "string"
-      },
-      "rs_blocks_total": {
-        "min": 1,
-        "type": "integer"
-      },
-      "rs_bytes_healed": {
-        "min": 0,
-        "type": "integer"
-      },
-      "stages_executed": {
-        "min": 1,
-        "type": "integer"
-      },
-      "status": {
-        "enum": [
-          "verified",
-          "refused"
-        ],
-        "type": "string"
-      },
-      "tile_count": {
-        "min": 2,
-        "type": "integer"
-      },
-      "unhealable_3byte_refused": {
-        "type": "boolean"
-      },
-      "wasm_bytes": {
-        "min": 1,
-        "type": "integer"
-      },
-      "wasm_import_count": {
-        "max": 0,
-        "min": 0,
-        "type": "integer"
-      },
-      "width": {
-        "min": 33,
-        "type": "integer"
-      }
-    },
-    "required": [
+    "schema": "vl.contract.v1",
+    "media_type": "application/json",
+    "provided_fields": [
+      "bit_exact_fault_healing",
+      "bit_exact_py_wasm",
       "contains_float",
-      "status",
-      "width",
-      "tile_count",
-      "stages_executed",
-      "wasm_bytes",
-      "wasm_import_count",
+      "dual_audit_pass",
+      "output_sha256",
+      "output_vec",
+      "receipt_digest",
       "rs_blocks_total",
       "rs_bytes_healed",
-      "output_sha256",
-      "bit_exact_py_wasm",
-      "bit_exact_fault_healing",
+      "stages_executed",
+      "status",
+      "tile_count",
       "unhealable_3byte_refused",
-      "dual_audit_pass",
-      "receipt_digest",
-      "output_vec"
+      "wasm_bytes",
+      "wasm_import_count",
+      "width"
     ],
-    "schema": "vl.contract.v1",
-    "type": "object",
-    "media_type": "application/json"
+    "field_types": {
+      "bit_exact_fault_healing": "bool",
+      "bit_exact_py_wasm": "bool",
+      "contains_float": "bool",
+      "dual_audit_pass": "bool",
+      "output_sha256": "str",
+      "output_vec": "list",
+      "receipt_digest": "str",
+      "rs_blocks_total": "int",
+      "rs_bytes_healed": "int",
+      "stages_executed": "int",
+      "status": "str",
+      "tile_count": "int",
+      "unhealable_3byte_refused": "bool",
+      "wasm_bytes": "int",
+      "wasm_import_count": "int",
+      "width": "int"
+    },
+    "guaranteed_invariants": []
   },
   "provenance": {
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:00:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "aba44f01071dffa3f81cce00b7c00d56f2d39a703b528ec0027e8c3591e48402",
+    "envelope_sha256": "e3b33aa76176c83a8f83b3fe1d397ff1406df5bf8b775c54032f889d85d9b96a",
     "source_repository": "vDNA-Lang"
   },
   "resource_requirements": {

@@ -2,11 +2,14 @@
   "compatibility": {
     "envelope_schema": "vl.capability-envelope.v1",
     "platforms": [
-      "windows",
+      "darwin",
       "linux",
-      "darwin"
+      "windows"
     ],
-    "python": ">=3.11"
+    "python": ">=3.11",
+    "protocol_version": "vl.capability-envelope.v1",
+    "python_min": "3.11",
+    "zero_float_wire": true
   },
   "dependencies": [],
   "executable_artifacts": [
@@ -143,24 +146,43 @@
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:00:00Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "e3b33aa76176c83a8f83b3fe1d397ff1406df5bf8b775c54032f889d85d9b96a",
-    "source_repository": "vDNA-Lang"
+    "envelope_sha256": "fd4a3dda62aefa31af54fbc7d6e638a719634a29587d00d1ad9b96302af46b43",
+    "source_repository": "vDNA-Lang",
+    "source_revision": "6cb7985e6124ef72f69492e0b415b73d44a7e133",
+    "created_by": "Kier73 <kier73research@gmail.com>",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
     "max_memory_bytes": 67108864,
     "max_wall_seconds": 30,
-    "network_policy": "none"
+    "network_policy": "none",
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "network_required": false,
+    "external_packages": []
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "vDNA-Lang",
-  "source_revision": "1edd516965d8a05463128b71dcc8745ba2fffcd8",
+  "source_revision": "6cb7985e6124ef72f69492e0b415b73d44a7e133",
   "verification_evidence": {
     "failed_count": 0,
     "passed": true,
     "protocol": "Multi-tile (>32-slot) 0-import WASM + 3-ISA native C11 + Python parity + RS(32,28) fault-healing + dual Python/Node audit",
-    "status": "verified",
-    "suite": "tests/test_vdna_multitile_wasm.py"
+    "status": "VERIFIED",
+    "suite": "tests/test_vdna_multitile_wasm.py",
+    "verifier": "GitHub Actions vDNA-Lang CI",
+    "workflow": "vDNA-Lang CI",
+    "workflow_run_id": 53084399807,
+    "source_revision": "59c558330947f973bbbc1125a539dccaa2dce12a",
+    "result": "success",
+    "checks_passed": 1,
+    "test_vectors": [
+      "tests/test_vdna_multitile_wasm.py"
+    ],
+    "evidence_digest": "31c41ebc7f4cb2cc433b103fe6a4a90488673778d5c5c3a63dc0581f6e054338"
   },
   "version": "1.0.0"
 }

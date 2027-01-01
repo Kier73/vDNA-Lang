@@ -6,8 +6,8 @@
       "linux",
       "windows"
     ],
-    "python": ">=3.11",
     "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11",
     "python_min": "3.11",
     "zero_float_wire": true
   },
@@ -54,13 +54,6 @@
   ],
   "identity": "vdna.multitile-wasm-transform",
   "input_contract": {
-    "schema": "vl.contract.v1",
-    "media_type": "application/json",
-    "required_fields": [
-      "input_vec",
-      "stages",
-      "width"
-    ],
     "field_types": {
       "faults": "list",
       "init_L": "int",
@@ -70,7 +63,14 @@
       "verify_unhealable_3byte_fault": "bool",
       "width": "int"
     },
-    "required_invariants": []
+    "media_type": "application/json",
+    "required_fields": [
+      "input_vec",
+      "stages",
+      "width"
+    ],
+    "required_invariants": [],
+    "schema": "vl.contract.v1"
   },
   "intention": {
     "domain": "zero-float-wasm-execution",
@@ -102,7 +102,25 @@
     "inv.zero_import_wasm"
   ],
   "output_contract": {
-    "schema": "vl.contract.v1",
+    "field_types": {
+      "bit_exact_fault_healing": "bool",
+      "bit_exact_py_wasm": "bool",
+      "contains_float": "bool",
+      "dual_audit_pass": "bool",
+      "output_sha256": "str",
+      "output_vec": "list",
+      "receipt_digest": "str",
+      "rs_blocks_total": "int",
+      "rs_bytes_healed": "int",
+      "stages_executed": "int",
+      "status": "str",
+      "tile_count": "int",
+      "unhealable_3byte_refused": "bool",
+      "wasm_bytes": "int",
+      "wasm_import_count": "int",
+      "width": "int"
+    },
+    "guaranteed_invariants": [],
     "media_type": "application/json",
     "provided_fields": [
       "bit_exact_fault_healing",
@@ -122,67 +140,49 @@
       "wasm_import_count",
       "width"
     ],
-    "field_types": {
-      "bit_exact_fault_healing": "bool",
-      "bit_exact_py_wasm": "bool",
-      "contains_float": "bool",
-      "dual_audit_pass": "bool",
-      "output_sha256": "str",
-      "output_vec": "list",
-      "receipt_digest": "str",
-      "rs_blocks_total": "int",
-      "rs_bytes_healed": "int",
-      "stages_executed": "int",
-      "status": "str",
-      "tile_count": "int",
-      "unhealable_3byte_refused": "bool",
-      "wasm_bytes": "int",
-      "wasm_import_count": "int",
-      "width": "int"
-    },
-    "guaranteed_invariants": []
+    "schema": "vl.contract.v1"
   },
   "provenance": {
     "author": "Kier73 <kier73research@gmail.com>",
     "created_at": "2026-12-29T16:00:00Z",
-    "digest_algorithm": "sha256",
-    "envelope_sha256": "fd4a3dda62aefa31af54fbc7d6e638a719634a29587d00d1ad9b96302af46b43",
-    "source_repository": "vDNA-Lang",
-    "source_revision": "6cb7985e6124ef72f69492e0b415b73d44a7e133",
     "created_by": "Kier73 <kier73research@gmail.com>",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "0d381d735a68754a040433b77d77a9626a1575ff2333bb67449e91207546ab8f",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
+    "source_repository": "vDNA-Lang",
+    "source_revision": "6cb7985e6124ef72f69492e0b415b73d44a7e133",
     "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
+    "external_packages": [],
     "max_memory_bytes": 67108864,
-    "max_wall_seconds": 30,
-    "network_policy": "none",
     "max_memory_mb": 64,
     "max_time_ms": 30000,
-    "network_required": false,
-    "external_packages": []
+    "max_wall_seconds": 30,
+    "network_policy": "none",
+    "network_required": false
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "vDNA-Lang",
   "source_revision": "6cb7985e6124ef72f69492e0b415b73d44a7e133",
   "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "31c41ebc7f4cb2cc433b103fe6a4a90488673778d5c5c3a63dc0581f6e054338",
     "failed_count": 0,
     "passed": true,
     "protocol": "Multi-tile (>32-slot) 0-import WASM + 3-ISA native C11 + Python parity + RS(32,28) fault-healing + dual Python/Node audit",
+    "result": "success",
+    "source_revision": "59c558330947f973bbbc1125a539dccaa2dce12a",
     "status": "VERIFIED",
     "suite": "tests/test_vdna_multitile_wasm.py",
-    "verifier": "GitHub Actions vDNA-Lang CI",
-    "workflow": "vDNA-Lang CI",
-    "workflow_run_id": 53084399807,
-    "source_revision": "59c558330947f973bbbc1125a539dccaa2dce12a",
-    "result": "success",
-    "checks_passed": 1,
     "test_vectors": [
       "tests/test_vdna_multitile_wasm.py"
     ],
-    "evidence_digest": "31c41ebc7f4cb2cc433b103fe6a4a90488673778d5c5c3a63dc0581f6e054338"
+    "verifier": "GitHub Actions vDNA-Lang CI",
+    "workflow": "vDNA-Lang CI",
+    "workflow_run_id": 53084399807
   },
   "version": "1.0.0"
 }

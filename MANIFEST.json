@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 84,
+  "file_count": 86,
   "files": [
     {
       "bytes": 100,
@@ -63,9 +63,19 @@
       "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
     },
     {
-      "bytes": 8458,
+      "bytes": 4983,
       "path": "README.md",
-      "sha256": "e27e7b9e3c8909b910c177ca8cc98679c4c615ce1c9ca84cf13a07dc7d44bb84"
+      "sha256": "9858b224d7a4f2ab2fb2618f9fb0444e4badb36aff676b808ea5616a0c03773d"
+    },
+    {
+      "bytes": 2474,
+      "path": "docs/STATUS.md",
+      "sha256": "e242dcc71d87410017c0179ac19083e2a8b61024db59a64ef7a994663d4c2450"
+    },
+    {
+      "bytes": 3378,
+      "path": "docs/THEORY.md",
+      "sha256": "86e502872b8bfe81ef3602a07aa92592d49b377007bad559c22d9162f3770f45"
     },
     {
       "bytes": 10781,
@@ -423,9 +433,9 @@
       "sha256": "cc4aeee712cea9d08712373758093ab3791b820da88deb489cf02002ef73317b"
     }
   ],
-  "manifest_sha256": "b84b142d8b47f541f5340e21f1a8e3d9050bcc0e264540ce5231511c3d7fba03",
+  "manifest_sha256": "c7382aff30e0745330251d543d66d3143e87cf734edd6f55c825e696a9709bd0",
   "max_file_bytes": 73972,
   "repo": "Kier73/vDNA-Lang",
   "schema": "vld.repo-manifest.v1",
-  "total_bytes": 793076
+  "total_bytes": 798271
 }
